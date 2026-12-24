@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketchbook — TKVK Indeevar</title>
+<style>
+:root{
+  --desk:#2c2823;
+  --paper:#f6f1e6;
+  --ink:#23211d;
+  --muted:#6d685e;
+  --terracotta:#a55445;
+  --gold:#b18a45;
+  --line:#d5ccbc;
+  --blue:#263f68;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  background-color:var(--desk);
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--paper);
+  font-family:Arial,Helvetica,sans-serif;
+  display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+
+/* Top Bar */
+.topbar{
+  height:68px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px dashed rgba(246,241,230,.18);
+}
+.brand{font-family:Georgia,serif;letter-spacing:.14em;font-size:15px}
+.nav-btn{
+  border:1px solid rgba(246,241,230,.35);padding:8px 16px;border-radius:999px;
+  font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  transition:.2s;cursor:pointer;background:transparent;color:var(--paper);
+}
+.nav-btn:hover{background:var(--terracotta);border-color:var(--terracotta)}
+
+/* Book Stage */
+.stage{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 18px 36px;perspective:1800px;
+}
+.book{
+  width:100%;max-width:980px;min-height:580px;
+  background:var(--paper);color:var(--ink);
+  border-radius:6px 12px 12px 6px;
+  box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.08);
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+  transition:transform .45s cubic-bezier(.25,.8,.25,1), opacity .28s ease;
+}
+/* Center spine crease */
+.book::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;
+  transform:translateX(-50%);
+  background:linear-gradient(to right, rgba(0,0,0,.1), rgba(0,0,0,.02) 45%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.02) 55%, rgba(0,0,0,.1));
+  pointer-events:none;z-index:2;
+}
+.book.turning-next{transform:rotateY(-8deg) scale(.985);opacity:.6}
+.book.turning-prev{transform:rotateY(8deg) scale(.985);opacity:.6}
+
+.page{
+  padding:34px 36px;display:flex;flex-direction:column;justify-content:center;position:relative;
+}
+.page-left{align-items:center;background:#efe8d8}
+.page-right{justify-content:space-between;background:var(--paper)}
+
+.art-frame{
+  width:100%;max-height:470px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border-radius:3px;box-shadow:0 10px 26px rgba(35,33,29,.16);
+  background:#e2d9c5;
+}
+.art-frame img{
+  width:100%;height:100%;max-height:470px;object-fit:contain;display:block;
+}
+.art-frame img.rot-90{transform:rotate(90deg);max-height:380px}
+
+.page-num{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);
+}
+.art-title{
+  font-family:Georgia,serif;font-size:clamp(28px,3.2vw,40px);line-height:1.12;margin:14px 0 8px;
+}
+.art-meta{
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);
+  margin-bottom:18px;padding-bottom:12px;border-bottom:1px dashed var(--gold);
+}
+.art-note{
+  font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.65;color:#4a453c;
+  margin:0 0 24px;
+}
+.inspect-btn{
+  align-self:flex-start;
+  border:1px solid var(--ink);background:transparent;color:var(--ink);
+  padding:10px 18px;border-radius:4px;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;cursor:pointer;transition:.2s;
+}
+.inspect-btn:hover{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+
+.page-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--muted);padding-top:16px;border-top:1px dashed var(--line);
+}
+
+/* Turn Controls */
+.controls{
+  display:flex;align-items:center;gap:18px;margin-top:24px;
+}
+.turn-btn{
+  border:1px solid rgba(246,241,230,.35);background:rgba(255,255,255,.06);
+  color:var(--paper);padding:12px 22px;border-radius:999px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;transition:.2s;
+}
+.turn-btn:hover:not(:disabled){
+  background:var(--gold);border-color:var(--gold);color:#1d1a16;transform:translateY(-2px);
+}
+.turn-btn:disabled{opacity:.35;cursor:not-allowed}
+.counter{font-family:Georgia,serif;font-size:15px;min-width:90px;text-align:center;color:#d9d0c0}
+
+/* Drive-style Viewer */
+.drive-lb{position:fixed;inset:0;z-index:100;background:rgba(14,14,16,.95);display:none;flex-direction:column}
+.drive-lb.open{display:flex}
+.lb-top{height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:#f3f1ed}
+.lb-tools{display:flex;gap:8px}
+.lb-tool{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;height:34px;padding:0 12px;border-radius:999px;font-size:12px;cursor:pointer;
+}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s ease;cursor:zoom-in}
+
+@media(max-width:820px){
+  .book{grid-template-columns:1fr;min-height:auto}
+  .book::before{display:none}
+  .page{padding:22px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">TKVK INDEEVAR</a>
+  <div style="display:flex;gap:10px">
+    <a class="nav-btn" href="index.html">← Back to Portfolio</a>
+    <a class="nav-btn" href="https://www.instagram.com/art_by_hemangavarthan/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="book" id="book">
+    <div class="page page-left">
+      <div class="art-frame">
+        <img id="artImg" src="assets/106830.jpg" alt="">
+      </div>
+    </div>
+    <div class="page page-right">
+      <div>
+        <div class="page-num" id="pageNum">Page 01 of 12</div>
+        <h1 class="art-title" id="artTitle">Portrait of Lord Shiva</h1>
+        <div class="art-meta" id="artMeta">Devotional · Line &amp; colour</div>
+        <p class="art-note" id="artNote"></p>
+        <button class="inspect-btn" id="inspectBtn" type="button">Inspect full artwork</button>
+      </div>
+      <div class="page-footer">
+        <span>TKVK Indeevar · Sketchbook</span>
+        <span id="pageStamp">Stamp 01</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="turn-btn" id="prevBtn" type="button">← Previous Page</button>
+    <span class="counter" id="counter">1 / 12</span>
+    <button class="turn-btn" id="nextBtn" type="button">Next Page →</button>
+  </div>
+</main>
+
+<div class="drive-lb" id="lb" aria-hidden="true">
+  <div class="lb-top">
+    <span id="lbTitle" style="font-family:Georgia,serif;font-size:17px"></span>
+    <div class="lb-tools">
+      <button class="lb-tool" id="lbRot" type="button">↻ Rotate</button>
+      <button class="lb-tool" id="lbZoom" type="button">+ / − Zoom</button>
+      <button class="lb-tool" id="lbClose" type="button">✕ Close</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" src="" alt=""></div>
+</div>
+
+<script>
+const pages = [
+  {src:"assets/106830.jpg", title:"Portrait of Lord Shiva", meta:"Devotional · Line & colour", note:"Featured in The Craftbook section of The Saranda Chronicle (September 2026).", rot:0},
+  {src:"assets/106835.jpg", title:"Couple Embracing — Aashiqui", meta:"Figurative study", note:"A study in quiet warmth, shadow, and human closeness.", rot:0},
+  {src:"assets/106840.jpg", title:"Jagannath", meta:"Cultural & devotional", note:"Bold form and sacred geometry drawn by hand.", rot:0},
+  {src:"assets/106838.jpg", title:"Lord Narasimha", meta:"Devotional · Coloured study", note:"Intensity and colour layered over expressive line work.", rot:0},
+  {src:"assets/106836.jpg", title:"Brooklyn Bridge — Day vs Night", meta:"Landmark · Perspective", note:"Two moods of the same landmark meeting down the center line.", rot:0},
+  {src:"assets/106833.jpg", title:"Convergence — Skyscraper Imagery", meta:"Urban perspective", note:"Looking straight up as steel and glass narrow toward the sky.", rot:0},
+  {src:"assets/106831.jpg", title:"Stone Archway", meta:"Architectural sketch", note:"Patience in stone texture, light, and repeating curves.", rot:0},
+  {src:"assets/106834.jpg", title:"Eyes — Ink Study", meta:"Ink · Expressive line", note:"Raw mark-making capturing focus and emotion in ink.", rot:0},
+  {src:"assets/106829.jpg", title:"Spatial Perspective Study", meta:"Perspective drawing", note:"Depth, vanishing points, and structured space.", rot:0},
+  {src:"assets/106839.jpg", title:"Architectural Perspective — Colour Study", meta:"Colour · Geometry", note:"Architectural edges softened with warm colour studies.", rot:90},
+  {src:"assets/106837.jpg", title:"Temple Architecture Study", meta:"Cultural architecture", note:"Observation of traditional proportions and carved silhouettes.", rot:0},
+  {src:"assets/sculpture_best_enhanced.jpg", title:"Sculpture & Relief Study", meta:"Relief sculpture · Form & depth", note:"Working in three dimensions to feel shadow and surface directly.", rot:0}
+];
+
+let i = 0, zoom = 1, rot = 0;
+const book = document.getElementById('book'),
+      artImg = document.getElementById('artImg'),
+      artTitle = document.getElementById('artTitle'),
+      artMeta = document.getElementById('artMeta'),
+      artNote = document.getElementById('artNote'),
+      pageNum = document.getElementById('pageNum'),
+      pageStamp = document.getElementById('pageStamp'),
+      counter = document.getElementById('counter'),
+      prevBtn = document.getElementById('prevBtn'),
+      nextBtn = document.getElementById('nextBtn');
+
+function render(){
+  const p = pages[i];
+  artImg.src = p.src;
+  artImg.alt = p.title;
+  artImg.classList.toggle('rot-90', p.rot === 90);
+  artTitle.textContent = p.title;
+  artMeta.textContent = p.meta;
+  artNote.textContent = p.note;
+  const num = String(i+1).padStart(2,'0');
+  pageNum.textContent = `Page ${num} of ${pages.length}`;
+  pageStamp.textContent = `Stamp ${num}`;
+  counter.textContent = `${i+1} / ${pages.length}`;
+  prevBtn.disabled = i === 0;
+  nextBtn.disabled = i === pages.length - 1;
+}
+
+function turn(dir){
+  const next = i + dir;
+  if(next < 0 || next >= pages.length) return;
+  const cls = dir > 0 ? 'turning-next' : 'turning-prev';
+  book.classList.add(cls);
+  setTimeout(()=>{
+    i = next;
+    render();
+    book.classList.remove(cls);
+  }, 180);
+}
+
+prevBtn.onclick = () => turn(-1);
+nextBtn.onclick = () => turn(1);
+document.addEventListener('keydown', e => {
+  if(document.getElementById('lb').classList.contains('open')){
+    if(e.key === 'Escape') closeLb();
+    return;
+  }
+  if(e.key === 'ArrowRight') turn(1);
+  if(e.key === 'ArrowLeft') turn(-1);
+});
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+function apply(){lbImg.style.transform=`scale(${zoom}) rotate(${rot}deg)`}
+function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true')}
+document.getElementById('inspectBtn').onclick = () => {
+  const p = pages[i];
+  zoom = 1; rot = p.rot || 0;
+  lbImg.src = p.src;
+  document.getElementById('lbTitle').textContent = p.title;
+  apply();
+  lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+};
+document.getElementById('lbClose').onclick = closeLb;
+document.getElementById('lbRot').onclick = () => {rot=(rot+90)%360;apply()};
+document.getElementById('lbZoom').onclick = () => {zoom=zoom>1?1:2;apply()};
+lbImg.onclick = () => {zoom=zoom>1?1:2;apply()};
+document.getElementById('lbStage').onclick = e => {if(e.target.id==='lbStage')closeLb()};
+
+render();
+</script>
+</body>
+</html>
