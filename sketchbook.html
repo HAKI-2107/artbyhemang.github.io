@@ -6,7 +6,7 @@
 <title>Sketchbook — TKVK Indeevar</title>
 <style>
 :root{
-  --desk:#2c2823;
+  --desk:#24211c;
   --paper:#f6f1e6;
   --paper-alt:#efe8d8;
   --ink:#23211d;
@@ -20,7 +20,7 @@
 body{
   margin:0;min-height:100vh;
   background-color:var(--desk);
-  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
   background-size:24px 24px;
   color:var(--paper);
   font-family:Arial,Helvetica,sans-serif;
@@ -31,170 +31,106 @@ a{color:inherit;text-decoration:none}
 
 /* Top Bar */
 .topbar{
-  height:68px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;
+  height:64px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;
   border-bottom:1px dashed rgba(246,241,230,.18);
+  z-index:10;
 }
 .brand{font-family:Georgia,serif;letter-spacing:.14em;font-size:15px}
 .nav-btn{
-  border:1px solid rgba(246,241,230,.35);padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(246,241,230,.35);padding:7px 15px;border-radius:999px;
   font-size:11px;letter-spacing:.13em;text-transform:uppercase;
   transition:.2s;cursor:pointer;background:transparent;color:var(--paper);
 }
 .nav-btn:hover{background:var(--terracotta);border-color:var(--terracotta)}
 
-/* Book Stage */
+/* Flipbook Stage */
 .stage{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:28px 18px 40px;
+  padding:20px 16px 28px;
 }
-.book-wrap{
-  width:100%;max-width:980px;position:relative;
-  perspective:2200px;
+.hint{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(246,241,230,.55);margin-bottom:14px;
 }
-.book{
-  width:100%;min-height:580px;
-  background:var(--paper);color:var(--ink);
-  border-radius:6px 12px 12px 6px;
-  box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.08);
-  display:grid;grid-template-columns:1fr 1fr;
-  position:relative;
-  transform-style:preserve-3d;
+.flip-container{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:1020px;
 }
-/* Center spine crease */
-.book::before{
-  content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;
-  transform:translateX(-50%);
-  background:linear-gradient(to right, rgba(0,0,0,.11), rgba(0,0,0,.02) 45%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.02) 55%, rgba(0,0,0,.11));
-  pointer-events:none;z-index:4;
+#flipbook{
+  box-shadow:0 28px 65px rgba(0,0,0,.6);
 }
 
-/* 3D Curling Flip Sheet */
-.flip-sheet{
-  position:absolute;top:0;bottom:0;width:50%;
-  pointer-events:none;z-index:6;
-  transform-style:preserve-3d;
-  display:none;
-}
-.flip-sheet.active{display:block}
-.flip-sheet.right{
-  left:50%;
-  transform-origin:left center;
-  border-radius:0 12px 12px 0;
-  animation:curlNext .72s cubic-bezier(.42,.08,.22,1) forwards;
-}
-.flip-sheet.left{
-  left:0;
-  transform-origin:right center;
-  border-radius:6px 0 0 6px;
-  animation:curlPrev .72s cubic-bezier(.42,.08,.22,1) forwards;
-}
-.flip-face{
-  position:absolute;inset:0;
-  backface-visibility:hidden;
-  padding:34px 36px;display:flex;flex-direction:column;justify-content:center;
-  overflow:hidden;
-}
-.flip-front{
-  background:var(--paper);
-  box-shadow:inset 16px 0 28px rgba(0,0,0,.06);
-}
-.flip-back{
-  background:var(--paper-alt);
-  transform:rotateY(180deg);
-  align-items:center;
-  box-shadow:inset -16px 0 28px rgba(0,0,0,.08);
-}
-.flip-sheet.right .flip-front{border-radius:0 12px 12px 0}
-.flip-sheet.right .flip-back{border-radius:6px 0 0 6px}
-.flip-sheet.left .flip-front{border-radius:6px 0 0 6px;background:var(--paper-alt);align-items:center}
-.flip-sheet.left .flip-back{border-radius:0 12px 12px 0;background:var(--paper);align-items:stretch;justify-content:space-between}
-
-/* Dynamic curl shadow */
-.flip-shadow{
-  position:absolute;inset:0;pointer-events:none;z-index:5;display:none;
-  border-radius:6px 12px 12px 6px;
-}
-.flip-shadow.next{
-  display:block;
-  background:linear-gradient(to left, rgba(0,0,0,0) 40%, rgba(0,0,0,.18) 50%, rgba(0,0,0,0) 65%);
-  animation:shadowFade .72s ease forwards;
-}
-.flip-shadow.prev{
-  display:block;
-  background:linear-gradient(to right, rgba(0,0,0,0) 40%, rgba(0,0,0,.18) 50%, rgba(0,0,0,0) 65%);
-  animation:shadowFade .72s ease forwards;
-}
-
-@keyframes curlNext{
-  0%{transform:rotateY(0deg);box-shadow:0 0 0 rgba(0,0,0,0)}
-  35%{transform:rotateY(-62deg) skewY(-2deg);box-shadow:-22px 18px 42px rgba(0,0,0,.28)}
-  68%{transform:rotateY(-125deg) skewY(1.5deg);box-shadow:-12px 14px 30px rgba(0,0,0,.22)}
-  100%{transform:rotateY(-180deg);box-shadow:0 0 0 rgba(0,0,0,0)}
-}
-@keyframes curlPrev{
-  0%{transform:rotateY(0deg);box-shadow:0 0 0 rgba(0,0,0,0)}
-  35%{transform:rotateY(62deg) skewY(2deg);box-shadow:22px 18px 42px rgba(0,0,0,.28)}
-  68%{transform:rotateY(125deg) skewY(-1.5deg);box-shadow:12px 14px 30px rgba(0,0,0,.22)}
-  100%{transform:rotateY(180deg);box-shadow:0 0 0 rgba(0,0,0,0)}
-}
-@keyframes shadowFade{
-  0%{opacity:0}
-  45%{opacity:1}
-  100%{opacity:0}
-}
-
-/* Base Pages */
+/* Individual Book Pages */
 .page{
-  padding:34px 36px;display:flex;flex-direction:column;justify-content:center;position:relative;
+  background:var(--paper);color:var(--ink);
+  overflow:hidden;border:1px solid rgba(0,0,0,.06);
 }
-.page-left{align-items:center;background:var(--paper-alt);border-radius:6px 0 0 6px}
-.page-right{justify-content:space-between;background:var(--paper);border-radius:0 12px 12px 0}
+.page.--left{
+  background:var(--paper-alt);
+  box-shadow:inset -12px 0 24px rgba(0,0,0,.08);
+}
+.page.--right{
+  background:var(--paper);
+  box-shadow:inset 12px 0 24px rgba(0,0,0,.05);
+}
+.page-inner{
+  height:100%;width:100%;padding:28px 30px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.page-cover{
+  background:linear-gradient(145deg,#2f2a24,#1c1915);
+  color:var(--paper);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:38px;
+  border:1px solid rgba(177,138,69,.35);
+}
+.cover-rule{width:64px;height:1px;background:var(--gold);margin:18px 0}
+.page-cover h1{font-family:Georgia,serif;font-weight:400;font-size:38px;margin:0;letter-spacing:.03em}
+.page-cover p{font-family:Georgia,serif;font-style:italic;color:#c9bfa9;font-size:16px;margin:12px 0 0}
 
-.art-frame{
-  width:100%;max-height:470px;display:flex;align-items:center;justify-content:center;
-  overflow:hidden;border-radius:3px;box-shadow:0 10px 26px rgba(35,33,29,.16);
-  background:#e2d9c5;
+.art-wrap{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  background:#e4dccb;border-radius:3px;padding:10px;overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,.1);
 }
-.art-frame img{
-  width:100%;height:100%;max-height:470px;object-fit:contain;display:block;
+.art-wrap img{
+  max-width:100%;max-height:100%;object-fit:contain;display:block;
 }
-.art-frame img.rot-90{transform:rotate(90deg);max-height:380px}
+.art-wrap img.rot-90{transform:rotate(90deg);max-height:85%}
 
 .page-num{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta)}
-.art-title{font-family:Georgia,serif;font-size:clamp(28px,3.2vw,40px);line-height:1.12;margin:14px 0 8px}
+.art-title{font-family:Georgia,serif;font-size:28px;line-height:1.15;margin:14px 0 8px}
 .art-meta{
-  font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);
-  margin-bottom:18px;padding-bottom:12px;border-bottom:1px dashed var(--gold);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+  padding-bottom:12px;border-bottom:1px dashed var(--gold);margin-bottom:16px;
 }
-.art-note{font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.65;color:#4a453c;margin:0 0 24px}
+.art-note{
+  font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.6;
+  color:#4a453c;margin:0 0 22px;
+}
 .inspect-btn{
   align-self:flex-start;
   border:1px solid var(--ink);background:transparent;color:var(--ink);
-  padding:10px 18px;border-radius:4px;font-size:11px;letter-spacing:.14em;
+  padding:9px 16px;border-radius:4px;font-size:10px;letter-spacing:.14em;
   text-transform:uppercase;cursor:pointer;transition:.2s;
 }
 .inspect-btn:hover{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
-
-.page-footer{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:11px;color:var(--muted);padding-top:16px;border-top:1px dashed var(--line);
+.page-foot{
+  display:flex;justify-content:space-between;font-size:10px;color:var(--muted);
+  border-top:1px dashed var(--line);padding-top:12px;
 }
 
-/* Turn Controls */
-.controls{display:flex;align-items:center;gap:18px;margin-top:26px}
+/* Controls */
+.controls{display:flex;align-items:center;gap:16px;margin-top:22px}
 .turn-btn{
   border:1px solid rgba(246,241,230,.35);background:rgba(255,255,255,.06);
-  color:var(--paper);padding:12px 22px;border-radius:999px;
-  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--paper);padding:10px 20px;border-radius:999px;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   cursor:pointer;transition:.2s;
 }
-.turn-btn:hover:not(:disabled){
-  background:var(--gold);border-color:var(--gold);color:#1d1a16;transform:translateY(-2px);
-}
-.turn-btn:disabled{opacity:.35;cursor:not-allowed}
-.counter{font-family:Georgia,serif;font-size:15px;min-width:90px;text-align:center;color:#d9d0c0}
+.turn-btn:hover{background:var(--gold);border-color:var(--gold);color:#1d1a16;transform:translateY(-2px)}
+.counter{font-family:Georgia,serif;font-size:14px;min-width:92px;text-align:center;color:#d9d0c0}
 
-/* Drive-style Viewer */
+/* Drive-style Lightbox */
 .drive-lb{position:fixed;inset:0;z-index:100;background:rgba(14,14,16,.95);display:none;flex-direction:column}
 .drive-lb.open{display:flex}
 .lb-top{height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:#f3f1ed}
@@ -205,58 +141,26 @@ a{color:inherit;text-decoration:none}
 }
 .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s ease;cursor:zoom-in}
-
-@media(max-width:820px){
-  .book{grid-template-columns:1fr;min-height:auto}
-  .book::before,.flip-sheet,.flip-shadow{display:none!important}
-  .page{padding:22px}
-  .page-left{border-radius:6px 6px 0 0}
-  .page-right{border-radius:0 0 6px 6px}
-}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html">TKVK INDEEVAR</a>
   <div style="display:flex;gap:10px">
-    <a class="nav-btn" href="index.html">← Back to Portfolio</a>
+    <a class="nav-btn" href="index.html">← Portfolio</a>
     <a class="nav-btn" href="https://instagram.com/art_by_hemangavarthan" target="_blank" rel="noopener">Instagram</a>
   </div>
 </header>
 
 <main class="stage">
-  <div class="book-wrap">
-    <div class="book" id="book">
-      <div class="page page-left">
-        <div class="art-frame">
-          <img id="artImg" src="assets/106830.jpg" alt="">
-        </div>
-      </div>
-      <div class="page page-right">
-        <div>
-          <div class="page-num" id="pageNum">Page 01 of 12</div>
-          <h1 class="art-title" id="artTitle">Portrait of Lord Shiva</h1>
-          <div class="art-meta" id="artMeta">Devotional · Line &amp; colour</div>
-          <p class="art-note" id="artNote"></p>
-          <button class="inspect-btn" id="inspectBtn" type="button">Inspect full artwork</button>
-        </div>
-        <div class="page-footer">
-          <span>TKVK Indeevar · Sketchbook</span>
-          <span id="pageStamp">Stamp 01</span>
-        </div>
-      </div>
-      <div class="flip-shadow" id="flipShadow"></div>
-      <div class="flip-sheet" id="flipSheet">
-        <div class="flip-face flip-front" id="flipFront"></div>
-        <div class="flip-face flip-back" id="flipBack"></div>
-      </div>
-    </div>
+  <div class="hint">Drag any page corner, click a page, or use arrows to turn</div>
+  <div class="flip-container">
+    <div id="flipbook"></div>
   </div>
-
   <div class="controls">
-    <button class="turn-btn" id="prevBtn" type="button">← Previous Page</button>
-    <span class="counter" id="counter">1 / 12</span>
-    <button class="turn-btn" id="nextBtn" type="button">Next Page →</button>
+    <button class="turn-btn" id="prevBtn" type="button">← Previous</button>
+    <span class="counter" id="counter">Cover</span>
+    <button class="turn-btn" id="nextBtn" type="button">Next →</button>
   </div>
 </main>
 
@@ -272,8 +176,10 @@ a{color:inherit;text-decoration:none}
   <div class="lb-stage" id="lbStage"><img id="lbImg" src="" alt=""></div>
 </div>
 
+<!-- Smooth Physics-Based Page Curl Library -->
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
-const pages = [
+const artworks = [
   {src:"assets/106830.jpg", title:"Portrait of Lord Shiva", meta:"Devotional · Line & colour", note:"Featured in The Craftbook section of The Saranda Chronicle (September 2026).", rot:0},
   {src:"assets/106835.jpg", title:"Couple Embracing — Aashiqui", meta:"Figurative study", note:"A study in quiet warmth, shadow, and human closeness.", rot:0},
   {src:"assets/106840.jpg", title:"Jagannath", meta:"Cultural & devotional", note:"Bold form and sacred geometry drawn by hand.", rot:0},
@@ -288,111 +194,116 @@ const pages = [
   {src:"assets/sculpture_best_enhanced.jpg", title:"Sculpture & Relief Study", meta:"Relief sculpture · Form & depth", note:"Working in three dimensions to feel shadow and surface directly.", rot:0}
 ];
 
-let i = 0, zoom = 1, rot = 0, flipping = false;
-const artImg = document.getElementById('artImg'),
-      artTitle = document.getElementById('artTitle'),
-      artMeta = document.getElementById('artMeta'),
-      artNote = document.getElementById('artNote'),
-      pageNum = document.getElementById('pageNum'),
-      pageStamp = document.getElementById('pageStamp'),
-      counter = document.getElementById('counter'),
-      prevBtn = document.getElementById('prevBtn'),
-      nextBtn = document.getElementById('nextBtn'),
-      flipSheet = document.getElementById('flipSheet'),
-      flipFront = document.getElementById('flipFront'),
-      flipBack = document.getElementById('flipBack'),
-      flipShadow = document.getElementById('flipShadow');
+const bookEl = document.getElementById('flipbook');
 
-function imgHTML(p){
-  const cls = p.rot === 90 ? ' class="rot-90"' : '';
-  return `<div class="art-frame"><img src="${p.src}" alt="${p.title}"${cls}></div>`;
-}
-function textHTML(p, idx){
-  const num = String(idx+1).padStart(2,'0');
-  return `<div>
-    <div class="page-num">Page ${num} of ${pages.length}</div>
-    <h1 class="art-title">${p.title}</h1>
-    <div class="art-meta">${p.meta}</div>
-    <p class="art-note">${p.note}</p>
+// Front Cover
+bookEl.insertAdjacentHTML('beforeend', `
+  <div class="page page-cover" data-density="hard">
+    <span class="page-num" style="color:var(--gold)">Archive Edition · 2026</span>
+    <div class="cover-rule"></div>
+    <h1>TKVK<br>Indeevar</h1>
+    <p>Selected Sketches &amp; Sculptures</p>
+    <div class="cover-rule"></div>
+    <span style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#a89f8c">Turn the page →</span>
   </div>
-  <div class="page-footer"><span>TKVK Indeevar · Sketchbook</span><span>Stamp ${num}</span></div>`;
+`);
+
+// Artwork Spreads (Left = Image, Right = Title + Story + Inspect)
+artworks.forEach((a, idx) => {
+  const num = String(idx + 1).padStart(2, '0');
+  const rotCls = a.rot === 90 ? ' class="rot-90"' : '';
+  bookEl.insertAdjacentHTML('beforeend', `
+    <div class="page">
+      <div class="page-inner">
+        <div class="art-wrap"><img src="${a.src}" alt="${a.title}"${rotCls}></div>
+        <div class="page-foot"><span>Plate ${num}</span><span>TKVK Indeevar</span></div>
+      </div>
+    </div>
+    <div class="page">
+      <div class="page-inner">
+        <div>
+          <div class="page-num">Page ${num} of ${artworks.length}</div>
+          <h2 class="art-title">${a.title}</h2>
+          <div class="art-meta">${a.meta}</div>
+          <p class="art-note">${a.note}</p>
+          <button class="inspect-btn" type="button" data-idx="${idx}">Inspect full artwork</button>
+        </div>
+        <div class="page-foot"><span>TKVK Indeevar · Sketchbook</span><span>Stamp ${num}</span></div>
+      </div>
+    </div>
+  `);
+});
+
+// Back Cover
+bookEl.insertAdjacentHTML('beforeend', `
+  <div class="page page-cover" data-density="hard">
+    <span class="page-num" style="color:var(--gold)">Fin</span>
+    <div class="cover-rule"></div>
+    <h1 style="font-size:30px">More pages<br>to come.</h1>
+    <p>@art_by_hemangavarthan</p>
+  </div>
+`);
+
+const pageFlip = new St.PageFlip(bookEl, {
+  width: 460,
+  height: 560,
+  size: "stretch",
+  minWidth: 290,
+  maxWidth: 490,
+  minHeight: 380,
+  maxHeight: 620,
+  maxShadowOpacity: 0.48,
+  showCover: true,
+  mobileScrollSupport: false,
+  flippingTime: 780,
+  usePortrait: true
+});
+
+pageFlip.loadFromHTML(document.querySelectorAll('#flipbook .page'));
+
+const counter = document.getElementById('counter');
+function updateCounter(){
+  const p = pageFlip.getCurrentPageIndex();
+  const total = pageFlip.getPageCount() - 1;
+  if(p === 0) counter.textContent = 'Cover';
+  else if(p >= total) counter.textContent = 'Back Cover';
+  else counter.textContent = `Page ${p} / ${total}`;
 }
+pageFlip.on('flip', updateCounter);
 
-function render(){
-  const p = pages[i];
-  artImg.src = p.src;
-  artImg.alt = p.title;
-  artImg.classList.toggle('rot-90', p.rot === 90);
-  artTitle.textContent = p.title;
-  artMeta.textContent = p.meta;
-  artNote.textContent = p.note;
-  const num = String(i+1).padStart(2,'0');
-  pageNum.textContent = `Page ${num} of ${pages.length}`;
-  pageStamp.textContent = `Stamp ${num}`;
-  counter.textContent = `${i+1} / ${pages.length}`;
-  prevBtn.disabled = i === 0;
-  nextBtn.disabled = i === pages.length - 1;
-}
-
-function turn(dir){
-  if(flipping) return;
-  const next = i + dir;
-  if(next < 0 || next >= pages.length) return;
-  flipping = true;
-
-  const curP = pages[i], nxtP = pages[next];
-  flipSheet.className = 'flip-sheet active ' + (dir > 0 ? 'right' : 'left');
-  flipShadow.className = 'flip-shadow ' + (dir > 0 ? 'next' : 'prev');
-
-  if(dir > 0){
-    flipFront.innerHTML = textHTML(curP, i);
-    flipBack.innerHTML = imgHTML(nxtP);
-  } else {
-    flipFront.innerHTML = imgHTML(curP);
-    flipBack.innerHTML = textHTML(nxtP, next);
-  }
-
-  setTimeout(()=>{
-    i = next;
-    render();
-  }, 360);
-
-  setTimeout(()=>{
-    flipSheet.className = 'flip-sheet';
-    flipShadow.className = 'flip-shadow';
-    flipping = false;
-  }, 730);
-}
-
-prevBtn.onclick = () => turn(-1);
-nextBtn.onclick = () => turn(1);
+document.getElementById('prevBtn').onclick = () => pageFlip.flipPrev();
+document.getElementById('nextBtn').onclick = () => pageFlip.flipNext();
 document.addEventListener('keydown', e => {
   if(document.getElementById('lb').classList.contains('open')){
     if(e.key === 'Escape') closeLb();
     return;
   }
-  if(e.key === 'ArrowRight') turn(1);
-  if(e.key === 'ArrowLeft') turn(-1);
+  if(e.key === 'ArrowRight') pageFlip.flipNext();
+  if(e.key === 'ArrowLeft') pageFlip.flipPrev();
+});
+
+// Prevent inspect button click from triggering a page flip
+bookEl.addEventListener('click', e => {
+  const btn = e.target.closest('.inspect-btn');
+  if(!btn) return;
+  e.stopPropagation();
+  const a = artworks[+btn.dataset.idx];
+  zoom = 1; rot = a.rot || 0;
+  lbImg.src = a.src;
+  document.getElementById('lbTitle').textContent = a.title;
+  apply();
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
 });
 
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+let zoom = 1, rot = 0;
 function apply(){lbImg.style.transform=`scale(${zoom}) rotate(${rot}deg)`}
 function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true')}
-document.getElementById('inspectBtn').onclick = () => {
-  const p = pages[i];
-  zoom = 1; rot = p.rot || 0;
-  lbImg.src = p.src;
-  document.getElementById('lbTitle').textContent = p.title;
-  apply();
-  lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
-};
 document.getElementById('lbClose').onclick = closeLb;
 document.getElementById('lbRot').onclick = () => {rot=(rot+90)%360;apply()};
 document.getElementById('lbZoom').onclick = () => {zoom=zoom>1?1:2;apply()};
 lbImg.onclick = () => {zoom=zoom>1?1:2;apply()};
 document.getElementById('lbStage').onclick = e => {if(e.target.id==='lbStage')closeLb()};
-
-render();
 </script>
 </body>
 </html>
