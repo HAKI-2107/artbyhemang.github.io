@@ -95,9 +95,7 @@ a{color:inherit;text-decoration:none}
   font-size:15px;color:var(--blue);display:flex;align-items:center;gap:10px;
 }
 .doodle-arrow{width:46px;height:22px;flex-shrink:0;stroke:var(--terracotta);fill:none}
-.desk-tool{
-  position:absolute;pointer-events:none;opacity:.88;
-}
+.desk-tool{position:absolute;pointer-events:none;opacity:.88}
 .tool-pencil{top:26px;right:4%;width:150px;transform:rotate(14deg)}
 .tool-pen{bottom:18px;left:2%;width:140px;transform:rotate(-8deg)}
 
@@ -152,9 +150,7 @@ a{color:inherit;text-decoration:none}
 
 /* Section Divider (Dashed Map Trail) */
 .section{padding:88px 0;border-top:1px dashed #c8beab;position:relative}
-.section-head{
-  display:flex;justify-content:space-between;gap:32px;align-items:end;margin-bottom:42px;
-}
+.section-head{display:flex;justify-content:space-between;gap:32px;align-items:end;margin-bottom:42px}
 .section-title-wrap{display:flex;align-items:center;gap:14px}
 .section h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(36px,4.8vw,60px);line-height:1;margin:0}
 .section-intro{max-width:430px;color:var(--muted);font-size:15px;margin:0}
@@ -195,33 +191,22 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 20px 40px rgba(35,33,29,.15);
   z-index:3;
 }
-/* Full-bleed edge-to-edge image inside card (no extra border padding) */
-.card .img-box{
-  width:100%;overflow:hidden;background:#e7e0d3;position:relative;
-}
+.card .img-box{width:100%;overflow:hidden;background:#e7e0d3;position:relative}
 .card.portrait-card .img-box{aspect-ratio:3/4}
 .card.landscape-card .img-box{aspect-ratio:4/3}
 .card img{
   width:100%;height:100%;
-  object-fit:cover;
-  object-position:center;
-  display:block;
-  transition:transform .4s ease;
+  object-fit:cover;object-position:center;
+  display:block;transition:transform .4s ease;
 }
 .card:hover img{transform:scale(1.03)}
-/* Fix sideways orientation on Architectural Perspective Colour Study (106839.jpg) */
-.card img.rot-90{
-  transform:rotate(90deg) scale(1.34);
-}
-.card:hover img.rot-90{
-  transform:rotate(90deg) scale(1.38);
-}
+.card img.rot-90{transform:rotate(90deg) scale(1.34)}
+.card:hover img.rot-90{transform:rotate(90deg) scale(1.38)}
 
 .card figcaption{
   padding:14px 16px 16px;
   display:flex;justify-content:space-between;align-items:center;gap:12px;
-  margin-top:auto;
-  border-top:1px dashed var(--line);
+  margin-top:auto;border-top:1px dashed var(--line);
 }
 .title{font-family:Georgia,serif;font-size:18px;line-height:1.22}
 .meta{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);margin-top:4px}
@@ -260,8 +245,7 @@ a{color:inherit;text-decoration:none}
 .recognition{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .rec-frame{
   background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden;
-  box-shadow:0 18px 36px rgba(35,33,29,.12);
-  transition:.35s ease;
+  box-shadow:0 18px 36px rgba(35,33,29,.12);transition:.35s ease;
 }
 .rec-frame:hover{transform:translateY(-5px)}
 .rec-frame img{width:100%;max-height:600px;object-fit:contain;display:block}
@@ -272,8 +256,7 @@ a{color:inherit;text-decoration:none}
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
 .portrait{
   background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden;
-  box-shadow:0 18px 38px rgba(35,33,29,.12);
-  transition:.35s ease;
+  box-shadow:0 18px 38px rgba(35,33,29,.12);transition:.35s ease;
 }
 .portrait:hover{transform:translateY(-5px)}
 .portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block}
@@ -397,6 +380,7 @@ a{color:inherit;text-decoration:none}
     <a class="brand" href="#home"><span class="brand-dot"></span>TKVK INDEEVAR</a>
     <nav class="links">
       <a href="#works">Works</a>
+      <a href="sketchbook.html">Sketchbook</a>
       <a href="#collections">Chapters</a>
       <a href="#recognition">Recognition</a>
       <a href="#about">About</a>
@@ -407,7 +391,6 @@ a{color:inherit;text-decoration:none}
 
 <main>
 <section id="home" class="wrap hero reveal">
-  <!-- Decorative Artist Desk Pencil & Pen (SVG) -->
   <svg class="desk-tool tool-pencil" viewBox="0 0 220 34" aria-hidden="true">
     <rect x="24" y="9" width="150" height="16" rx="2" fill="#d9a441" stroke="#23211d" stroke-width="1.4"/>
     <line x1="24" y1="14" x2="174" y2="14" stroke="#f0c869" stroke-width="1.5"/>
@@ -433,7 +416,7 @@ a{color:inherit;text-decoration:none}
       “Every sketch starts as a quiet stop along the road.”
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="#works">Open the sketchbook <span class="arr">→</span></a>
+      <a class="btn primary" href="sketchbook.html">Open the sketchbook <span class="arr">→</span></a>
       <a class="btn" href="#about">Meet the artist <span class="arr">→</span></a>
     </div>
   </div>
@@ -457,7 +440,7 @@ a{color:inherit;text-decoration:none}
     <div class="gallery-portrait">
       <figure class="card portrait-card reveal"><div class="img-box"><img src="assets/106830.jpg" alt="Portrait of Lord Shiva"></div><figcaption><div><div class="title">Portrait of Lord Shiva</div><div class="meta">Devotional · Line &amp; colour</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
       <figure class="card portrait-card reveal"><div class="img-box"><img src="assets/106840.jpg" alt="Jagannath artwork"></div><figcaption><div><div class="title">Jagannath</div><div class="meta">Cultural &amp; devotional</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
-      <figure class="card portrait-card reveal"><div class="img-box"><img src="assets/106838.jpg" alt="Lord Narasimha artwork"></div><figcaption><div><div class="title">Lord Narasimha</div><div class="meta">Devotional · Coloured study</div></div><button class="inspect-btn" type="button">Inspect</button></figure>
+      <figure class="card portrait-card reveal"><div class="img-box"><img src="assets/106838.jpg" alt="Lord Narasimha artwork"></div><figcaption><div><div class="title">Lord Narasimha</div><div class="meta">Devotional · Coloured study</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
       <figure class="card portrait-card reveal"><div class="img-box"><img src="assets/106833.jpg" alt="Convergence — Skyscraper Imagery"></div><figcaption><div><div class="title">Convergence — Skyscraper Imagery</div><div class="meta">Urban perspective</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
       <figure class="card portrait-card reveal"><div class="img-box"><img src="assets/106831.jpg" alt="Stone Archway"></div><figcaption><div><div class="title">Stone Archway</div><div class="meta">Architectural sketch</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
       <figure class="card portrait-card reveal"><div class="img-box"><img src="assets/106837.jpg" alt="Temple Architecture Study"></div><figcaption><div><div class="title">Temple Architecture Study</div><div class="meta">Cultural architecture</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
@@ -541,13 +524,14 @@ a{color:inherit;text-decoration:none}
       <p class="path">TKVK INDEEVAR</p>
       <p>Open to art collaborations, custom sketches, creative projects, or just talking shop about architecture, drawing, and engineering.</p>
       <ul class="contact-list">
-        <li><span class="ck">Email</span><a href="mailto:25f2008939@ds.study.iitm.ac.in">25f2008939@ds.study.iitm.ac.in</a></li>
+        <li><span class="ck">Email</span><a href="mailto:krishnaindeevar123@gmail.com">krishnaindeevar123@gmail.com</a></li>
+        <li><span class="ck">Instagram</span><a href="https://www.instagram.com/art_by_hemangavarthan/" target="_blank" rel="noopener">@art_by_hemangavarthan</a></li>
         <li><span class="ck">GitHub</span><a href="https://github.com/HAKI-2107" target="_blank" rel="noopener">github.com/HAKI-2107</a></li>
         <li><span class="ck">Location</span><span>Hyderabad, Telangana, India</span></li>
       </ul>
       <div class="cta-row">
-        <a class="btn primary" href="mailto:25f2008939@ds.study.iitm.ac.in">Email me <span class="arr">→</span></a>
-        <a class="btn" href="#works">Back to the archive <span class="arr">↑</span></a>
+        <a class="btn primary" href="mailto:krishnaindeevar123@gmail.com">Email me <span class="arr">→</span></a>
+        <a class="btn" href="sketchbook.html">Open sketchbook <span class="arr">→</span></a>
       </div>
     </div>
   </div>
