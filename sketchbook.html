@@ -8,6 +8,7 @@
 :root{
   --desk:#2c2823;
   --paper:#f6f1e6;
+  --paper-alt:#efe8d8;
   --ink:#23211d;
   --muted:#6d685e;
   --terracotta:#a55445;
@@ -19,11 +20,12 @@
 body{
   margin:0;min-height:100vh;
   background-color:var(--desk);
-  background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
   background-size:24px 24px;
   color:var(--paper);
   font-family:Arial,Helvetica,sans-serif;
   display:flex;flex-direction:column;
+  overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 
@@ -43,32 +45,110 @@ a{color:inherit;text-decoration:none}
 /* Book Stage */
 .stage{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:28px 18px 36px;perspective:1800px;
+  padding:28px 18px 40px;
+}
+.book-wrap{
+  width:100%;max-width:980px;position:relative;
+  perspective:2200px;
 }
 .book{
-  width:100%;max-width:980px;min-height:580px;
+  width:100%;min-height:580px;
   background:var(--paper);color:var(--ink);
   border-radius:6px 12px 12px 6px;
   box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.08);
   display:grid;grid-template-columns:1fr 1fr;
-  position:relative;overflow:hidden;
-  transition:transform .45s cubic-bezier(.25,.8,.25,1), opacity .28s ease;
+  position:relative;
+  transform-style:preserve-3d;
 }
 /* Center spine crease */
 .book::before{
-  content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;
   transform:translateX(-50%);
-  background:linear-gradient(to right, rgba(0,0,0,.1), rgba(0,0,0,.02) 45%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.02) 55%, rgba(0,0,0,.1));
-  pointer-events:none;z-index:2;
+  background:linear-gradient(to right, rgba(0,0,0,.11), rgba(0,0,0,.02) 45%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.02) 55%, rgba(0,0,0,.11));
+  pointer-events:none;z-index:4;
 }
-.book.turning-next{transform:rotateY(-8deg) scale(.985);opacity:.6}
-.book.turning-prev{transform:rotateY(8deg) scale(.985);opacity:.6}
 
+/* 3D Curling Flip Sheet */
+.flip-sheet{
+  position:absolute;top:0;bottom:0;width:50%;
+  pointer-events:none;z-index:6;
+  transform-style:preserve-3d;
+  display:none;
+}
+.flip-sheet.active{display:block}
+.flip-sheet.right{
+  left:50%;
+  transform-origin:left center;
+  border-radius:0 12px 12px 0;
+  animation:curlNext .72s cubic-bezier(.42,.08,.22,1) forwards;
+}
+.flip-sheet.left{
+  left:0;
+  transform-origin:right center;
+  border-radius:6px 0 0 6px;
+  animation:curlPrev .72s cubic-bezier(.42,.08,.22,1) forwards;
+}
+.flip-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  padding:34px 36px;display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;
+}
+.flip-front{
+  background:var(--paper);
+  box-shadow:inset 16px 0 28px rgba(0,0,0,.06);
+}
+.flip-back{
+  background:var(--paper-alt);
+  transform:rotateY(180deg);
+  align-items:center;
+  box-shadow:inset -16px 0 28px rgba(0,0,0,.08);
+}
+.flip-sheet.right .flip-front{border-radius:0 12px 12px 0}
+.flip-sheet.right .flip-back{border-radius:6px 0 0 6px}
+.flip-sheet.left .flip-front{border-radius:6px 0 0 6px;background:var(--paper-alt);align-items:center}
+.flip-sheet.left .flip-back{border-radius:0 12px 12px 0;background:var(--paper);align-items:stretch;justify-content:space-between}
+
+/* Dynamic curl shadow */
+.flip-shadow{
+  position:absolute;inset:0;pointer-events:none;z-index:5;display:none;
+  border-radius:6px 12px 12px 6px;
+}
+.flip-shadow.next{
+  display:block;
+  background:linear-gradient(to left, rgba(0,0,0,0) 40%, rgba(0,0,0,.18) 50%, rgba(0,0,0,0) 65%);
+  animation:shadowFade .72s ease forwards;
+}
+.flip-shadow.prev{
+  display:block;
+  background:linear-gradient(to right, rgba(0,0,0,0) 40%, rgba(0,0,0,.18) 50%, rgba(0,0,0,0) 65%);
+  animation:shadowFade .72s ease forwards;
+}
+
+@keyframes curlNext{
+  0%{transform:rotateY(0deg);box-shadow:0 0 0 rgba(0,0,0,0)}
+  35%{transform:rotateY(-62deg) skewY(-2deg);box-shadow:-22px 18px 42px rgba(0,0,0,.28)}
+  68%{transform:rotateY(-125deg) skewY(1.5deg);box-shadow:-12px 14px 30px rgba(0,0,0,.22)}
+  100%{transform:rotateY(-180deg);box-shadow:0 0 0 rgba(0,0,0,0)}
+}
+@keyframes curlPrev{
+  0%{transform:rotateY(0deg);box-shadow:0 0 0 rgba(0,0,0,0)}
+  35%{transform:rotateY(62deg) skewY(2deg);box-shadow:22px 18px 42px rgba(0,0,0,.28)}
+  68%{transform:rotateY(125deg) skewY(-1.5deg);box-shadow:12px 14px 30px rgba(0,0,0,.22)}
+  100%{transform:rotateY(180deg);box-shadow:0 0 0 rgba(0,0,0,0)}
+}
+@keyframes shadowFade{
+  0%{opacity:0}
+  45%{opacity:1}
+  100%{opacity:0}
+}
+
+/* Base Pages */
 .page{
   padding:34px 36px;display:flex;flex-direction:column;justify-content:center;position:relative;
 }
-.page-left{align-items:center;background:#efe8d8}
-.page-right{justify-content:space-between;background:var(--paper)}
+.page-left{align-items:center;background:var(--paper-alt);border-radius:6px 0 0 6px}
+.page-right{justify-content:space-between;background:var(--paper);border-radius:0 12px 12px 0}
 
 .art-frame{
   width:100%;max-height:470px;display:flex;align-items:center;justify-content:center;
@@ -80,20 +160,13 @@ a{color:inherit;text-decoration:none}
 }
 .art-frame img.rot-90{transform:rotate(90deg);max-height:380px}
 
-.page-num{
-  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);
-}
-.art-title{
-  font-family:Georgia,serif;font-size:clamp(28px,3.2vw,40px);line-height:1.12;margin:14px 0 8px;
-}
+.page-num{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta)}
+.art-title{font-family:Georgia,serif;font-size:clamp(28px,3.2vw,40px);line-height:1.12;margin:14px 0 8px}
 .art-meta{
   font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);
   margin-bottom:18px;padding-bottom:12px;border-bottom:1px dashed var(--gold);
 }
-.art-note{
-  font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.65;color:#4a453c;
-  margin:0 0 24px;
-}
+.art-note{font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.65;color:#4a453c;margin:0 0 24px}
 .inspect-btn{
   align-self:flex-start;
   border:1px solid var(--ink);background:transparent;color:var(--ink);
@@ -108,9 +181,7 @@ a{color:inherit;text-decoration:none}
 }
 
 /* Turn Controls */
-.controls{
-  display:flex;align-items:center;gap:18px;margin-top:24px;
-}
+.controls{display:flex;align-items:center;gap:18px;margin-top:26px}
 .turn-btn{
   border:1px solid rgba(246,241,230,.35);background:rgba(255,255,255,.06);
   color:var(--paper);padding:12px 22px;border-radius:999px;
@@ -137,8 +208,10 @@ a{color:inherit;text-decoration:none}
 
 @media(max-width:820px){
   .book{grid-template-columns:1fr;min-height:auto}
-  .book::before{display:none}
+  .book::before,.flip-sheet,.flip-shadow{display:none!important}
   .page{padding:22px}
+  .page-left{border-radius:6px 6px 0 0}
+  .page-right{border-radius:0 0 6px 6px}
 }
 </style>
 </head>
@@ -147,28 +220,35 @@ a{color:inherit;text-decoration:none}
   <a class="brand" href="index.html">TKVK INDEEVAR</a>
   <div style="display:flex;gap:10px">
     <a class="nav-btn" href="index.html">← Back to Portfolio</a>
-    <a class="nav-btn" href="https://www.instagram.com/art_by_hemangavarthan/" target="_blank" rel="noopener">Instagram</a>
+    <a class="nav-btn" href="https://instagram.com/art_by_hemangavarthan" target="_blank" rel="noopener">Instagram</a>
   </div>
 </header>
 
 <main class="stage">
-  <div class="book" id="book">
-    <div class="page page-left">
-      <div class="art-frame">
-        <img id="artImg" src="assets/106830.jpg" alt="">
+  <div class="book-wrap">
+    <div class="book" id="book">
+      <div class="page page-left">
+        <div class="art-frame">
+          <img id="artImg" src="assets/106830.jpg" alt="">
+        </div>
       </div>
-    </div>
-    <div class="page page-right">
-      <div>
-        <div class="page-num" id="pageNum">Page 01 of 12</div>
-        <h1 class="art-title" id="artTitle">Portrait of Lord Shiva</h1>
-        <div class="art-meta" id="artMeta">Devotional · Line &amp; colour</div>
-        <p class="art-note" id="artNote"></p>
-        <button class="inspect-btn" id="inspectBtn" type="button">Inspect full artwork</button>
+      <div class="page page-right">
+        <div>
+          <div class="page-num" id="pageNum">Page 01 of 12</div>
+          <h1 class="art-title" id="artTitle">Portrait of Lord Shiva</h1>
+          <div class="art-meta" id="artMeta">Devotional · Line &amp; colour</div>
+          <p class="art-note" id="artNote"></p>
+          <button class="inspect-btn" id="inspectBtn" type="button">Inspect full artwork</button>
+        </div>
+        <div class="page-footer">
+          <span>TKVK Indeevar · Sketchbook</span>
+          <span id="pageStamp">Stamp 01</span>
+        </div>
       </div>
-      <div class="page-footer">
-        <span>TKVK Indeevar · Sketchbook</span>
-        <span id="pageStamp">Stamp 01</span>
+      <div class="flip-shadow" id="flipShadow"></div>
+      <div class="flip-sheet" id="flipSheet">
+        <div class="flip-face flip-front" id="flipFront"></div>
+        <div class="flip-face flip-back" id="flipBack"></div>
       </div>
     </div>
   </div>
@@ -208,9 +288,8 @@ const pages = [
   {src:"assets/sculpture_best_enhanced.jpg", title:"Sculpture & Relief Study", meta:"Relief sculpture · Form & depth", note:"Working in three dimensions to feel shadow and surface directly.", rot:0}
 ];
 
-let i = 0, zoom = 1, rot = 0;
-const book = document.getElementById('book'),
-      artImg = document.getElementById('artImg'),
+let i = 0, zoom = 1, rot = 0, flipping = false;
+const artImg = document.getElementById('artImg'),
       artTitle = document.getElementById('artTitle'),
       artMeta = document.getElementById('artMeta'),
       artNote = document.getElementById('artNote'),
@@ -218,7 +297,26 @@ const book = document.getElementById('book'),
       pageStamp = document.getElementById('pageStamp'),
       counter = document.getElementById('counter'),
       prevBtn = document.getElementById('prevBtn'),
-      nextBtn = document.getElementById('nextBtn');
+      nextBtn = document.getElementById('nextBtn'),
+      flipSheet = document.getElementById('flipSheet'),
+      flipFront = document.getElementById('flipFront'),
+      flipBack = document.getElementById('flipBack'),
+      flipShadow = document.getElementById('flipShadow');
+
+function imgHTML(p){
+  const cls = p.rot === 90 ? ' class="rot-90"' : '';
+  return `<div class="art-frame"><img src="${p.src}" alt="${p.title}"${cls}></div>`;
+}
+function textHTML(p, idx){
+  const num = String(idx+1).padStart(2,'0');
+  return `<div>
+    <div class="page-num">Page ${num} of ${pages.length}</div>
+    <h1 class="art-title">${p.title}</h1>
+    <div class="art-meta">${p.meta}</div>
+    <p class="art-note">${p.note}</p>
+  </div>
+  <div class="page-footer"><span>TKVK Indeevar · Sketchbook</span><span>Stamp ${num}</span></div>`;
+}
 
 function render(){
   const p = pages[i];
@@ -237,15 +335,33 @@ function render(){
 }
 
 function turn(dir){
+  if(flipping) return;
   const next = i + dir;
   if(next < 0 || next >= pages.length) return;
-  const cls = dir > 0 ? 'turning-next' : 'turning-prev';
-  book.classList.add(cls);
+  flipping = true;
+
+  const curP = pages[i], nxtP = pages[next];
+  flipSheet.className = 'flip-sheet active ' + (dir > 0 ? 'right' : 'left');
+  flipShadow.className = 'flip-shadow ' + (dir > 0 ? 'next' : 'prev');
+
+  if(dir > 0){
+    flipFront.innerHTML = textHTML(curP, i);
+    flipBack.innerHTML = imgHTML(nxtP);
+  } else {
+    flipFront.innerHTML = imgHTML(curP);
+    flipBack.innerHTML = textHTML(nxtP, next);
+  }
+
   setTimeout(()=>{
     i = next;
     render();
-    book.classList.remove(cls);
-  }, 180);
+  }, 360);
+
+  setTimeout(()=>{
+    flipSheet.className = 'flip-sheet';
+    flipShadow.className = 'flip-shadow';
+    flipping = false;
+  }, 730);
 }
 
 prevBtn.onclick = () => turn(-1);
