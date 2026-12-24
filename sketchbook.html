@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sketchbook — TKVK Indeevar</title>
+<title>Art by Hemangavarthan — Sketchbook</title>
 <style>
 :root{
   --desk:#24211c;
@@ -12,7 +12,7 @@
   --ink:#23211d;
   --muted:#6d685e;
   --terracotta:#a55445;
-  --gold:#b18a45;
+  --gold:#c89d54;
   --line:#d5ccbc;
   --blue:#263f68;
 }
@@ -49,19 +49,64 @@ a{color:inherit;text-decoration:none}
 }
 .flip-container{display:flex;align-items:center;justify-content:center;width:100%;max-width:1020px}
 #flipbook{box-shadow:0 28px 65px rgba(0,0,0,.6)}
+
 .page{background:var(--paper);color:var(--ink);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
 .page.--left{background:var(--paper-alt);box-shadow:inset -12px 0 24px rgba(0,0,0,.08)}
 .page.--right{background:var(--paper);box-shadow:inset 12px 0 24px rgba(0,0,0,.05)}
 .page-inner{height:100%;width:100%;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between}
-.page-cover{
-  background:linear-gradient(145deg,#2f2a24,#1c1915);
-  color:var(--paper);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;padding:38px;
-  border:1px solid rgba(177,138,69,.35);
+
+/* Black Hardcover with Spine Binding */
+.page.page-cover{
+  background:
+    radial-gradient(circle at 75% 30%, rgba(255,255,255,.04), transparent 60%),
+    linear-gradient(155deg, #1a1917 0%, #0d0c0b 100%) !important;
+  color:var(--paper) !important;
+  border:1px solid #000 !important;
+  position:relative;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:42px 40px 42px 62px;
+  box-shadow:inset 0 0 0 1px rgba(200,157,84,.28), inset 0 0 60px rgba(0,0,0,.65) !important;
 }
-.cover-rule{width:64px;height:1px;background:var(--gold);margin:18px 0}
-.page-cover h1{font-family:Georgia,serif;font-weight:400;font-size:38px;margin:0;letter-spacing:.03em}
-.page-cover p{font-family:Georgia,serif;font-style:italic;color:#c9bfa9;font-size:16px;margin:12px 0 0}
+.page.page-cover.back-cover{
+  padding:42px 62px 42px 40px;
+}
+/* Black cloth binding strip */
+.page.page-cover::before{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:30px;
+  background:linear-gradient(to right, #050505 0%, #1d1b19 65%, #090908 88%, rgba(0,0,0,.55) 100%);
+  border-right:1px dashed rgba(200,157,84,.35);
+  box-shadow:4px 0 12px rgba(0,0,0,.5);
+}
+.page.page-cover.back-cover::before{
+  left:auto;right:0;
+  background:linear-gradient(to left, #050505 0%, #1d1b19 65%, #090908 88%, rgba(0,0,0,.55) 100%);
+  border-right:none;
+  border-left:1px dashed rgba(200,157,84,.35);
+  box-shadow:-4px 0 12px rgba(0,0,0,.5);
+}
+/* Inner gold foil border */
+.cover-frame{
+  width:100%;height:100%;
+  border:1px solid rgba(200,157,84,.42);
+  padding:32px 24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.cover-rule{width:68px;height:1px;background:var(--gold);margin:18px 0}
+.page-cover .cover-kicker{
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+}
+.page-cover h1{
+  font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1.12;
+  margin:0;letter-spacing:.04em;color:#f7f2e7;text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.page-cover p{
+  font-family:Georgia,serif;font-style:italic;color:#cfc4ad;font-size:16px;margin:10px 0 0;
+}
+.cover-cta{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d6b270;margin-top:8px;
+}
+
 .art-wrap{
   flex:1;display:flex;align-items:center;justify-content:center;
   background:#e4dccb;border-radius:3px;padding:10px;overflow:hidden;
@@ -104,7 +149,7 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html">TKVK INDEEVAR</a>
+  <a class="brand" href="index.html">ART BY HEMANGAVARTHAN</a>
   <div style="display:flex;gap:10px">
     <a class="nav-btn" href="index.html">← Portfolio</a>
     <a class="nav-btn" href="https://instagram.com/art_by_hemangavarthan" target="_blank" rel="noopener">Instagram</a>
@@ -154,24 +199,28 @@ const artworks = [
 
 const bookEl = document.getElementById('flipbook');
 
+// Front Black-Bound Cover
 bookEl.insertAdjacentHTML('beforeend', `
   <div class="page page-cover" data-density="hard">
-    <span class="page-num" style="color:var(--gold)">Archive Edition · 2026</span>
-    <div class="cover-rule"></div>
-    <h1>TKVK<br>Indeevar</h1>
-    <p>Selected Sketches &amp; Sculptures</p>
-    <div class="cover-rule"></div>
-    <span style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#a89f8c">Turn the page →</span>
+    <div class="cover-frame">
+      <span class="cover-kicker">Archive Edition · 2026</span>
+      <div class="cover-rule"></div>
+      <h1>Art by<br>Hemangavarthan</h1>
+      <p>Selected Sketches &amp; Sculptures</p>
+      <div class="cover-rule"></div>
+      <span class="cover-cta">Turn the page →</span>
+    </div>
   </div>
 `);
 
+// Artwork Spreads
 artworks.forEach((a, idx) => {
   const num = String(idx + 1).padStart(2, '0');
   bookEl.insertAdjacentHTML('beforeend', `
     <div class="page">
       <div class="page-inner">
         <div class="art-wrap"><img src="${a.src}" alt="${a.title}"></div>
-        <div class="page-foot"><span>Plate ${num}</span><span>TKVK Indeevar</span></div>
+        <div class="page-foot"><span>Plate ${num}</span><span>Art by Hemangavarthan</span></div>
       </div>
     </div>
     <div class="page">
@@ -183,18 +232,21 @@ artworks.forEach((a, idx) => {
           <p class="art-note">${a.note}</p>
           <button class="inspect-btn" type="button" data-idx="${idx}">Inspect full artwork</button>
         </div>
-        <div class="page-foot"><span>TKVK Indeevar · Sketchbook</span><span>Stamp ${num}</span></div>
+        <div class="page-foot"><span>Art by Hemangavarthan · Sketchbook</span><span>Stamp ${num}</span></div>
       </div>
     </div>
   `);
 });
 
+// Back Black-Bound Cover
 bookEl.insertAdjacentHTML('beforeend', `
-  <div class="page page-cover" data-density="hard">
-    <span class="page-num" style="color:var(--gold)">Fin</span>
-    <div class="cover-rule"></div>
-    <h1 style="font-size:30px">More pages<br>to come.</h1>
-    <p>@art_by_hemangavarthan</p>
+  <div class="page page-cover back-cover" data-density="hard">
+    <div class="cover-frame">
+      <span class="cover-kicker">Fin</span>
+      <div class="cover-rule"></div>
+      <h1 style="font-size:30px">More pages<br>to come.</h1>
+      <p>@art_by_hemangavarthan</p>
+    </div>
   </div>
 `);
 
