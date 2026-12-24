@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview Feed — Art by Hemangavarthan</title>
+<style>
+:root{--paper:#f5f0e6;--ink:#23211d;--muted:#6d685e;--terracotta:#a55445;--gold:#b18a45;--line:#d5ccbc;--white:#fffdf8;--blue:#263f68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.95);backdrop-filter:blur(10px);border-bottom:1px dashed var(--line)}
+.navin{max-width:1040px;margin:auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:Georgia,serif;letter-spacing:.12em;font-size:16px}
+.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--white);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+.btn.admin{display:none;background:var(--blue);border-color:var(--blue);color:#fff}
+.wrap{max-width:780px;margin:34px auto;padding:0 20px}
+.post{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:32px;box-shadow:0 10px 26px rgba(35,33,29,.07)}
+.post img{width:100%;max-height:620px;object-fit:contain;background:#ebe4d5;display:block}
+.post-body{padding:20px 22px}
+.post-title{font-family:Georgia,serif;font-size:24px;margin:0 0 6px}
+.post-meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);margin-bottom:10px}
+.post-desc{color:#4d483f;margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-bottom:14px;align-items:center}
+.comments{display:grid;gap:8px;margin-bottom:12px}
+.cmt{background:var(--paper);padding:8px 12px;border-radius:6px;font-size:13px}
+.cmt strong{color:var(--blue)}
+.cmt-form{display:flex;gap:8px}
+.cmt-form input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.notice{font-size:12px;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="navin">
+    <a class="brand" href="index.html">ART BY HEMANGAVARTHAN</a>
+    <div class="nav-actions">
+      <a class="btn" href="index.html">Portfolio</a>
+      <a class="btn" href="sketchbook.html">Sketchbook</a>
+      <a class="btn admin" id="adminLink" href="admin.html">+ Admin Upload</a>
+      <button class="btn primary" id="authBtn" type="button">Sign in</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 style="font-family:Georgia,serif;font-weight:400;font-size:38px;margin:0 0 8px">Overview Feed</h1>
+  <p style="color:var(--muted);margin:0 0 28px">Sign in with Google to like, comment, download artwork, or contact me directly.</p>
+  <div id="feed">Loading artworks...</div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, onSnapshot, doc, setDoc, deleteDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBnY8ujnM7H_p7tX_v_6ss9V04o7538pO8",
+  authDomain: "aethermind-i6qvr.firebaseapp.com",
+  projectId: "aethermind-i6qvr",
+  storageBucket: "aethermind-i6qvr.firebasestorage.app",
+  messagingSenderId: "557683193644",
+  appId: "1:557683193644:web:55b894347a062f52acde89",
+  measurementId: "G-720WZ7VSZM"
+};
+
+const ADMIN_EMAIL = "krishnaindeevar123@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let currentUser = null;
+
+const authBtn = document.getElementById('authBtn');
+const adminLink = document.getElementById('adminLink');
+
+authBtn.onclick = () => currentUser ? signOut(auth) : signInWithPopup(auth, new GoogleAuthProvider());
+
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+  authBtn.textContent = user ? `Sign out (${user.displayName.split(' ')[0]})` : 'Sign in';
+  adminLink.style.display = (user && user.email === ADMIN_EMAIL) ? 'inline-block' : 'none';
+  loadFeed();
+});
+
+function loadFeed(){
+  const q = query(collection(db, 'artworks'), orderBy('createdAt', 'desc'));
+  onSnapshot(q, snap => {
+    const feed = document.getElementById('feed');
+    if(snap.empty){ feed.innerHTML = '<p class="notice">No artworks uploaded yet.</p>'; return; }
+    feed.innerHTML = '';
+    snap.forEach(d => {
+      const a = d.data();
+      const el = document.createElement('article');
+      el.className = 'post';
+      el.innerHTML = `
+        <img src="${a.imageUrl}" alt="${a.title}">
+        <div class="post-body">
+          <div class="post-meta">${a.medium || 'Artwork'}</div>
+          <h2 class="post-title">${a.title}</h2>
+          <p class="post-desc">${a.note || ''}</p>
+          <div class="bar">
+            <button class="btn like-btn" type="button">♡ <span class="like-count">0</span></button>
+            ${currentUser
+              ? `<a class="btn" href="${a.imageUrl}" download target="_blank" rel="noopener">↓ Download</a>
+                 <a class="btn" href="mailto:krishnaindeevar123@gmail.com?subject=${encodeURIComponent('About: ' + a.title)}">Contact me</a>`
+              : `<span class="notice">Sign in to download or contact</span>`}
+          </div>
+          <div class="comments" id="cmts-${d.id}"></div>
+          ${currentUser
+            ? `<form class="cmt-form" data-id="${d.id}"><input type="text" placeholder="Write a comment..." required><button class="btn primary" type="submit">Post</button></form>`
+            : `<p class="notice">Sign in to leave a comment.</p>`}
+        </div>`;
+      feed.appendChild(el);
+
+      const likesRef = collection(db, 'artworks', d.id, 'likes');
+      const likeBtn = el.querySelector('.like-btn');
+      onSnapshot(likesRef, ls => {
+        el.querySelector('.like-count').textContent = ls.size;
+        const liked = currentUser && ls.docs.some(x => x.id === currentUser.uid);
+        likeBtn.style.background = liked ? '#a55445' : '';
+        likeBtn.style.color = liked ? '#fff' : '';
+        likeBtn.onclick = () => {
+          if(!currentUser) return signInWithPopup(auth, new GoogleAuthProvider());
+          const myLike = doc(db, 'artworks', d.id, 'likes', currentUser.uid);
+          liked ? deleteDoc(myLike) : setDoc(myLike, { at: serverTimestamp() });
+        };
+      });
+
+      const cmtsRef = query(collection(db, 'artworks', d.id, 'comments'), orderBy('createdAt', 'asc'));
+      onSnapshot(cmtsRef, cs => {
+        const box = el.querySelector(`#cmts-${d.id}`);
+        box.innerHTML = cs.docs.map(c => {
+          const cd = c.data();
+          return `<div class="cmt"><strong>${cd.author}</strong>: ${cd.text}</div>`;
+        }).join('');
+      });
+
+      const form = el.querySelector('.cmt-form');
+      if(form) form.onsubmit = async e => {
+        e.preventDefault();
+        const input = form.querySelector('input');
+        await addDoc(collection(db, 'artworks', d.id, 'comments'), {
+          uid: currentUser.uid,
+          author: currentUser.displayName,
+          text: input.value.trim(),
+          createdAt: serverTimestamp()
+        });
+        input.value = '';
+      };
+    });
+  });
+}
+</script>
+</body>
+</html>
