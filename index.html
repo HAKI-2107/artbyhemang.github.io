@@ -16,7 +16,7 @@
   --gold:#b18a45;
   --line:#d5ccbc;
   --white:#fffdf7;
-  --tape:rgba(229,218,191,.72);
+  --tape:rgba(229,218,191,.76);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,6 +28,7 @@ body{
   color:var(--ink);
   font-family:Arial,Helvetica,sans-serif;
   line-height:1.6;
+  overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:auto;padding:0 28px}
@@ -90,7 +91,7 @@ a{color:inherit;text-decoration:none}
   display:inline-flex;align-items:center;gap:10px;
   border:1px solid var(--ink);padding:13px 22px;
   font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  background:var(--white);border-radius:4px;
+  background:var(--white);border-radius:4px;cursor:pointer;
   transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .25s ease, color .25s ease;
 }
 .btn .arr{transition:transform .25s ease}
@@ -123,7 +124,7 @@ a{color:inherit;text-decoration:none}
 }
 .hero-img img{
   width:100%;height:560px;object-fit:cover;object-position:center;
-  display:block;filter:saturate(.95);cursor:zoom-in;
+  display:block;filter:saturate(.95);cursor:pointer;
 }
 .hero-stamp{
   position:absolute;bottom:-18px;left:-20px;
@@ -139,11 +140,11 @@ a{color:inherit;text-decoration:none}
 .section h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1;margin:0}
 .section-intro{max-width:460px;color:var(--muted);font-size:15px}
 
-/* Polaroid / Field-Card Gallery */
+/* Field-Card Gallery */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
 .card{
   grid-column:span 4;margin:0;
-  background:var(--white);padding:12px 12px 18px;
+  background:var(--white);padding:12px 12px 16px;
   border:1px solid var(--line);
   box-shadow:0 10px 26px rgba(35,33,29,.07);
   position:relative;
@@ -162,19 +163,22 @@ a{color:inherit;text-decoration:none}
 }
 .card.wide{grid-column:span 7}
 .card.tall{grid-column:span 5}
-.card img{width:100%;height:420px;object-fit:cover;display:block;background:#e7e0d3;cursor:zoom-in}
+.card img{width:100%;height:420px;object-fit:cover;object-position:center;display:block;background:#e7e0d3}
 .card.wide img{height:480px}
 .card.tall img{height:560px}
-.card figcaption{padding:14px 4px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.title{font-family:Georgia,serif;font-size:20px}
+.card figcaption{padding:14px 4px 2px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.title{font-family:Georgia,serif;font-size:20px;line-height:1.2}
 .meta{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--terracotta);margin-top:4px}
-.zoom-pill{
-  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);border:1px solid var(--line);
-  padding:4px 8px;border-radius:999px;white-space:nowrap;
-  transition:.2s;
+.inspect-btn{
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);border:1px solid var(--ink);background:var(--paper);
+  padding:7px 12px;border-radius:999px;white-space:nowrap;cursor:pointer;
+  transition:all .2s ease;
 }
-.card:hover .zoom-pill{border-color:var(--ink);color:var(--ink)}
+.inspect-btn:hover{
+  background:var(--terracotta);border-color:var(--terracotta);color:var(--white);
+  transform:translateY(-2px);box-shadow:0 6px 14px rgba(165,84,69,.28);
+}
 
 /* Passport-Stamp Collections */
 .collections{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -205,7 +209,7 @@ a{color:inherit;text-decoration:none}
   transition:.35s ease;
 }
 .rec-frame:hover{transform:rotate(0deg) translateY(-5px)}
-.rec-frame img{width:100%;max-height:660px;object-fit:contain;display:block;cursor:zoom-in}
+.rec-frame img{width:100%;max-height:640px;object-fit:contain;display:block}
 .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta)}
 .recognition h3{font-family:Georgia,serif;font-size:46px;font-weight:400;line-height:1.05;margin:12px 0 18px}
 
@@ -219,8 +223,16 @@ a{color:inherit;text-decoration:none}
 .portrait:hover{transform:rotate(0deg) translateY(-5px)}
 .portrait img{width:100%;height:450px;object-fit:cover;display:block}
 .portrait-cap{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
-.about-copy{font-family:Georgia,serif;font-size:22px;line-height:1.55}
+.about-copy{font-family:Georgia,serif;font-size:20px;line-height:1.6}
 .about-copy p{margin-top:0}
+.about-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px;
+}
+.stat-card{
+  background:var(--white);border:1px dashed #c8beab;padding:14px 16px;border-radius:6px;
+}
+.stat-card strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);margin-bottom:4px}
+.stat-card span{font-family:Georgia,serif;font-size:15px;color:var(--ink)}
 
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
@@ -230,6 +242,14 @@ a{color:inherit;text-decoration:none}
   padding:32px;box-shadow:0 12px 28px rgba(35,33,29,.06);
 }
 .path{font-family:Georgia,serif;color:var(--blue);letter-spacing:.08em;font-size:18px;margin-top:0}
+.contact-list{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px}
+.contact-list li{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding-bottom:10px;border-bottom:1px dashed var(--line);font-size:14px;
+}
+.contact-list .ck{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact-list a{color:var(--blue);font-weight:600;border-bottom:1px solid transparent;transition:.2s}
+.contact-list a:hover{color:var(--terracotta);border-color:var(--terracotta)}
 .note{font-size:13px;color:var(--muted);max-width:700px;margin-top:14px}
 
 .footer{
@@ -253,42 +273,74 @@ a{color:inherit;text-decoration:none}
 }
 .fab:hover{transform:translateY(-5px) scale(1.06);background:var(--terracotta);border-color:var(--terracotta)}
 
-/* Lightbox Modal */
-.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,19,17,.94);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;padding:28px}
-.lightbox.open{display:flex}
-.lightbox img{max-width:92vw;max-height:78vh;object-fit:contain;box-shadow:0 24px 60px rgba(0,0,0,.6);border:1px solid rgba(177,138,69,.4)}
-.lb-cap{color:var(--paper);font-family:Georgia,serif;font-size:19px;margin-top:16px;text-align:center}
-.lb-meta{color:#b9b2a4;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
-.lb-btn{position:fixed;background:rgba(35,33,29,.5);border:1px solid rgba(244,239,228,.35);color:var(--paper);width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
-.lb-btn:hover{border-color:var(--gold);color:var(--gold);transform:scale(1.08)}
-.lb-close{top:22px;right:22px}
-.lb-prev{left:22px;top:50%;transform:translateY(-50%)}
-.lb-next{right:22px;top:50%;transform:translateY(-50%)}
+/* Google Drive-Style Lightbox Viewer */
+.drive-lb{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(16,16,18,.94);backdrop-filter:blur(8px);
+  display:none;flex-direction:column;
+}
+.drive-lb.open{display:flex}
+.lb-topbar{
+  height:62px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent);color:#f3f1ed;z-index:2;
+}
+.lb-title-wrap{overflow:hidden}
+.lb-cap{font-family:Georgia,serif;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-meta{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#bdb7ab}
+.lb-actions{display:flex;align-items:center;gap:8px}
+.lb-tool{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  color:#f3f1ed;height:36px;padding:0 12px;border-radius:999px;font-size:12px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;
+}
+.lb-tool:hover{background:rgba(255,255,255,.18);border-color:var(--gold);color:#fff}
+.lb-stage{
+  flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:18px 72px;
+}
+.lb-stage img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 24px 64px rgba(0,0,0,.65);
+  border:1px solid rgba(177,138,69,.28);
+  cursor:zoom-in;
+}
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+}
+.lb-nav:hover{background:rgba(165,84,69,.85);border-color:transparent}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-bottom{
+  height:56px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(to top,rgba(0,0,0,.6),transparent);z-index:2;
+}
+.lb-zoom-readout{color:#e6e1d7;font-size:12px;min-width:48px;text-align:center}
 
 @media(max-width:900px){
   .hero,.about,.recognition,.contact{grid-template-columns:1fr}
-  .hero-img{transform:none}
-  .hero-img img{height:480px}
+  .hero-img{transform:none}.hero-img img{height:460px}
   .collections{grid-template-columns:1fr 1fr}
   .card,.card.wide,.card.tall{grid-column:span 6;transform:none}
-  .card img,.card.wide img,.card.tall img{height:420px}
-  .portrait,.rec-frame{transform:none}
-  .portrait img{height:380px}
+  .card img,.card.wide img,.card.tall img{height:400px}
+  .portrait,.rec-frame{transform:none}.portrait img{height:380px}
+  .about-stats{grid-template-columns:1fr}
   .section{padding:72px 0}
 }
 @media(max-width:620px){
   .wrap{padding:0 18px}
   .links{display:none}
-  .hero{padding:44px 0 68px}
-  .hero h1{font-size:56px}
-  .hero-img img{height:400px}
+  .hero{padding:44px 0 68px}.hero h1{font-size:54px}.hero-img img{height:380px}
   .collections{grid-template-columns:1fr}
   .card,.card.wide,.card.tall{grid-column:1/-1}
   .card img,.card.wide img,.card.tall img{height:auto}
-  .contact h2{font-size:50px}
-  .recognition h3{font-size:36px}
+  .contact h2{font-size:48px}.recognition h3{font-size:34px}
   .footer{display:block}.footer span{display:block;margin-top:8px}
-  .lb-prev{left:10px}.lb-next{right:10px}
+  .lb-stage{padding:14px 16px}.lb-prev{left:8px}.lb-next{right:8px}
+  .lb-tool span.lbl{display:none}
 }
 </style>
 </head>
@@ -298,7 +350,7 @@ a{color:inherit;text-decoration:none}
     <a class="brand" href="#home"><span class="brand-dot"></span>TKVK INDEEVAR</a>
     <nav class="links">
       <a href="#works">Works</a>
-      <a href="#collections">Collections</a>
+      <a href="#collections">Chapters</a>
       <a href="#recognition">Recognition</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -319,7 +371,7 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
   <div class="hero-img">
-    <img class="zoomable" src="assets/106830.jpg" data-title="Portrait of Lord Shiva" data-meta="Devotional · Line & colour" alt="Portrait of Lord Shiva by TKVK Indeevar">
+    <img src="assets/106830.jpg" alt="Portrait of Lord Shiva by TKVK Indeevar">
     <div class="hero-stamp">Featured in The Craftbook · 2026</div>
   </div>
 </section>
@@ -328,21 +380,21 @@ a{color:inherit;text-decoration:none}
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Selected works</h2>
-      <p class="section-intro">Twelve stops from the desk — tracing sacred imagery, human warmth, city skylines, and sculptural form. Click any print to inspect it up close.</p>
+      <p class="section-intro">Twelve stops from the desk. Click any <strong>Inspect</strong> button to pop the print out in the full viewer with zoom and rotate controls.</p>
     </div>
     <div class="grid">
-      <figure class="card tall reveal"><img class="zoomable" src="assets/106830.jpg" alt="Portrait of Lord Shiva"><figcaption><div><div class="title">Portrait of Lord Shiva</div><div class="meta">Devotional · Line & colour</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card wide reveal"><img class="zoomable" src="assets/106835.jpg" alt="Couple Embracing — Aashiqui"><figcaption><div><div class="title">Couple Embracing — Aashiqui</div><div class="meta">Figurative study</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card reveal"><img class="zoomable" src="assets/106840.jpg" alt="Jagannath artwork"><figcaption><div><div class="title">Jagannath</div><div class="meta">Cultural & devotional</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card reveal"><img class="zoomable" src="assets/106838.jpg" alt="Lord Narasimha artwork"><figcaption><div><div class="title">Lord Narasimha</div><div class="meta">Devotional · Coloured study</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card wide reveal"><img class="zoomable" src="assets/106836.jpg" alt="Brooklyn Bridge — Day vs Night"><figcaption><div><div class="title">Brooklyn Bridge — Day vs Night</div><div class="meta">Landmark · Perspective</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card tall reveal"><img class="zoomable" src="assets/106833.jpg" alt="Convergence — Skyscraper Imagery"><figcaption><div><div class="title">Convergence — Skyscraper Imagery</div><div class="meta">Urban perspective</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card reveal"><img class="zoomable" src="assets/106831.jpg" alt="Stone Archway"><figcaption><div><div class="title">Stone Archway</div><div class="meta">Architectural sketch</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card reveal"><img class="zoomable" src="assets/106834.jpg" alt="Eyes — Ink Study"><figcaption><div><div class="title">Eyes — Ink Study</div><div class="meta">Ink · Expressive line</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card wide reveal"><img class="zoomable" src="assets/106829.jpg" alt="Spatial Perspective Study"><figcaption><div><div class="title">Spatial Perspective Study</div><div class="meta">Perspective drawing</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card reveal"><img class="zoomable" src="assets/106839.jpg" alt="Architectural Perspective — Colour Study"><figcaption><div><div class="title">Architectural Perspective — Colour Study</div><div class="meta">Colour · Geometry</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card reveal"><img class="zoomable" src="assets/106837.jpg" alt="Temple Architecture Study"><figcaption><div><div class="title">Temple Architecture Study</div><div class="meta">Cultural architecture</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
-      <figure class="card tall reveal"><img class="zoomable" src="assets/sculpture_best_enhanced.jpg" alt="Sculpture and relief study by TKVK Indeevar"><figcaption><div><div class="title">Sculpture & Relief Study</div><div class="meta">Relief sculpture · Form & depth</div></div><span class="zoom-pill">Inspect</span></figcaption></figure>
+      <figure class="card tall reveal"><img src="assets/106830.jpg" alt="Portrait of Lord Shiva"><figcaption><div><div class="title">Portrait of Lord Shiva</div><div class="meta">Devotional · Line & colour</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card wide reveal"><img src="assets/106835.jpg" alt="Couple Embracing — Aashiqui"><figcaption><div><div class="title">Couple Embracing — Aashiqui</div><div class="meta">Figurative study</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card reveal"><img src="assets/106840.jpg" alt="Jagannath artwork"><figcaption><div><div class="title">Jagannath</div><div class="meta">Cultural & devotional</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card reveal"><img src="assets/106838.jpg" alt="Lord Narasimha artwork"><figcaption><div><div class="title">Lord Narasimha</div><div class="meta">Devotional · Coloured study</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card wide reveal"><img src="assets/106836.jpg" alt="Brooklyn Bridge — Day vs Night"><figcaption><div><div class="title">Brooklyn Bridge — Day vs Night</div><div class="meta">Landmark · Perspective</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card tall reveal"><img src="assets/106833.jpg" alt="Convergence — Skyscraper Imagery"><figcaption><div><div class="title">Convergence — Skyscraper Imagery</div><div class="meta">Urban perspective</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card reveal"><img src="assets/106831.jpg" alt="Stone Archway"><figcaption><div><div class="title">Stone Archway</div><div class="meta">Architectural sketch</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card reveal"><img src="assets/106834.jpg" alt="Eyes — Ink Study"><figcaption><div><div class="title">Eyes — Ink Study</div><div class="meta">Ink · Expressive line</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card wide reveal"><img src="assets/106829.jpg" alt="Spatial Perspective Study"><figcaption><div><div class="title">Spatial Perspective Study</div><div class="meta">Perspective drawing</div></div><button class="inspect-btn" type="button">Inspect</button></figure>
+      <figure class="card reveal"><img src="assets/106839.jpg" alt="Architectural Perspective — Colour Study"><figcaption><div><div class="title">Architectural Perspective — Colour Study</div><div class="meta">Colour · Geometry</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card reveal"><img src="assets/106837.jpg" alt="Temple Architecture Study"><figcaption><div><div class="title">Temple Architecture Study</div><div class="meta">Cultural architecture</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card tall reveal"><img src="assets/sculpture_best_enhanced.jpg" alt="Sculpture and relief study by TKVK Indeevar"><figcaption><div><div class="title">Sculpture & Relief Study</div><div class="meta">Relief sculpture · Form & depth</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
     </div>
   </div>
 </section>
@@ -370,10 +422,12 @@ a{color:inherit;text-decoration:none}
       <div class="label">Recognition · September 2026</div>
       <h3>The Saranda Chronicle</h3>
       <p class="about-copy" style="font-size:21px">Featured in <em>The Craftbook</em> section of the September 2026 edition, with the artwork <strong>Portrait of Lord Shiva</strong> credited to T.K.V.K. Indeevar.</p>
-      <p class="note">Publication evidence shown from the September 2026 edition screenshot.</p>
+      <div class="cta-row">
+        <button class="btn inspect-single" type="button" data-src="assets/104140.jpg" data-title="The Saranda Chronicle — The Craftbook" data-meta="September 2026 Edition">Inspect publication <span class="arr">→</span></button>
+      </div>
     </div>
     <div class="rec-frame reveal">
-      <img class="zoomable" src="assets/104140.jpg" data-title="The Saranda Chronicle — The Craftbook" data-meta="September 2026 Edition" alt="The Saranda Chronicle September 2026 Craftbook page featuring T.K.V.K. Indeevar's Lord Shiva artwork">
+      <img src="assets/104140.jpg" alt="The Saranda Chronicle September 2026 Craftbook page featuring T.K.V.K. Indeevar's Lord Shiva artwork">
     </div>
   </div>
 </section>
@@ -388,8 +442,14 @@ a{color:inherit;text-decoration:none}
       <div class="label">About the artist</div>
       <h2 style="margin-top:12px">Drawing as a way of looking.</h2>
       <div class="about-copy">
-        <p>TKVK Indeevar explores drawing through devotional imagery, architecture, human connection, city structures and expressive line work.</p>
-        <p>Every piece moves between careful observation and imaginative interpretation — from the geometry of buildings to the character of sacred forms and the warmth of a human gesture.</p>
+        <p>I'm <strong>Thirumalakanduri Venkata Krishna Indeevar</strong> (TKVK Indeevar), based in Hyderabad, India. Alongside studying Electronics & Communication Engineering at Vasavi College of Engineering and Data Science at IIT Madras, I keep a desk for sketching, ink studies, gold-pencil highlights, and small relief sculptures.</p>
+        <p>My artwork follows curiosity rather than a single style — devotional portraits, temple architecture, city skylines, quiet human moments, and perspective experiments gathered from travel and everyday observation.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card"><strong>Primary Tools</strong><span>Graphite (HB–10B), Ink & Rollerball, Gold Colour Pencil</span></div>
+        <div class="stat-card"><strong>Home Base</strong><span>Hyderabad, Telangana, India</span></div>
+        <div class="stat-card"><strong>Studies</strong><span>B.E. ECE (VCE) · BS Data Science (IIT Madras)</span></div>
+        <div class="stat-card"><strong>Outside the Desk</strong><span>Travel across South India & Photography</span></div>
       </div>
     </div>
   </div>
@@ -403,10 +463,15 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="contact-box reveal">
       <p class="path">TKVK INDEEVAR</p>
-      <p>For artwork, collaborations, creative projects or enquiries, connect directly.</p>
-      <p class="note">Add your preferred email, Instagram or other contact link here before publishing.</p>
+      <p>Open to art collaborations, custom sketches, creative projects, or just talking shop about architecture, drawing, and engineering.</p>
+      <ul class="contact-list">
+        <li><span class="ck">Email</span><a href="mailto:25f2008939@ds.study.iitm.ac.in">25f2008939@ds.study.iitm.ac.in</a></li>
+        <li><span class="ck">GitHub</span><a href="https://github.com/HAKI-2107" target="_blank" rel="noopener">github.com/HAKI-2107</a></li>
+        <li><span class="ck">Location</span><span>Hyderabad, Telangana, India</span></li>
+      </ul>
       <div class="cta-row">
-        <a class="btn primary" href="#works">Back to the archive <span class="arr">↑</span></a>
+        <a class="btn primary" href="mailto:25f2008939@ds.study.iitm.ac.in">Email me <span class="arr">→</span></a>
+        <a class="btn" href="#works">Back to the archive <span class="arr">↑</span></a>
       </div>
     </div>
   </div>
@@ -420,39 +485,94 @@ a{color:inherit;text-decoration:none}
 
 <a class="fab" href="#home" aria-label="Back to top" title="Back to top">↑</a>
 
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
-  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-  <img id="lbImg" src="" alt="">
-  <div class="lb-cap" id="lbCap"></div>
-  <div class="lb-meta" id="lbMeta"></div>
-  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+<!-- Google Drive-Style Pop-Out Viewer -->
+<div class="drive-lb" id="lightbox" aria-hidden="true">
+  <div class="lb-topbar">
+    <div class="lb-title-wrap">
+      <div class="lb-cap" id="lbCap"></div>
+      <div class="lb-meta" id="lbMeta"></div>
+    </div>
+    <div class="lb-actions">
+      <button class="lb-tool" id="lbRotate" type="button" title="Rotate 90°">↻ <span class="lbl">Rotate</span></button>
+      <a class="lb-tool" id="lbDownload" href="#" download title="Download">↓ <span class="lbl">Download</span></a>
+      <button class="lb-tool" id="lbClose" type="button" title="Close (Esc)">✕</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next">›</button>
+  </div>
+  <div class="lb-bottom">
+    <button class="lb-tool" id="lbZoomOut" type="button" title="Zoom out">−</button>
+    <span class="lb-zoom-readout" id="lbZoomVal">100%</span>
+    <button class="lb-tool" id="lbZoomIn" type="button" title="Zoom in">+</button>
+    <button class="lb-tool" id="lbReset" type="button" title="Reset view">Reset</button>
+  </div>
 </div>
 
 <script>
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(x=>obs.observe(x));
 
-const items=[...document.querySelectorAll('.card img.zoomable')];
-const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbMeta=document.getElementById('lbMeta');
-let idx=0;
-function openLb(img,i){
-  idx=i;
-  lbImg.src=img.src;lbImg.alt=img.alt;
-  const fig=img.closest('figure');
-  lbCap.textContent=img.dataset.title||(fig?fig.querySelector('.title')?.textContent:'')||img.alt;
-  lbMeta.textContent=img.dataset.meta||(fig?fig.querySelector('.meta')?.textContent:'')||'';
-  lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+const cards=[...document.querySelectorAll('#works figure.card')];
+const lb=document.getElementById('lightbox'),
+      lbImg=document.getElementById('lbImg'),
+      lbCap=document.getElementById('lbCap'),
+      lbMeta=document.getElementById('lbMeta'),
+      lbDownload=document.getElementById('lbDownload'),
+      lbZoomVal=document.getElementById('lbZoomVal'),
+      lbPrev=document.getElementById('lbPrev'),
+      lbNext=document.getElementById('lbNext');
+
+let idx=0, zoom=1, rot=0;
+function applyTransform(){
+  lbImg.style.transform=`scale(${zoom}) rotate(${rot}deg)`;
+  lbZoomVal.textContent=`${Math.round(zoom*100)}%`;
+  lbImg.style.cursor=zoom>1?'zoom-out':'zoom-in';
 }
-function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-function step(d){if(idx<0)return;idx=(idx+d+items.length)%items.length;openLb(items[idx],idx)}
-items.forEach((img,i)=>img.addEventListener('click',()=>openLb(img,i)));
-document.querySelectorAll('img.zoomable:not(.card img)').forEach(img=>img.addEventListener('click',()=>openLb(img,-1)));
+function openViewer(src,title,meta,index){
+  idx=index; zoom=1; rot=0;
+  lbImg.src=src; lbImg.alt=title;
+  lbCap.textContent=title; lbMeta.textContent=meta||'';
+  lbDownload.href=src;
+  const showNav=index>=0;
+  lbPrev.style.display=showNav?'flex':'none';
+  lbNext.style.display=showNav?'flex':'none';
+  applyTransform();
+  lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function openCard(i){
+  const c=cards[i], img=c.querySelector('img');
+  openViewer(img.src, c.querySelector('.title').textContent, c.querySelector('.meta').textContent, i);
+}
+function closeLb(){
+  lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+function step(d){if(idx<0)return;openCard((idx+d+cards.length)%cards.length)}
+
+cards.forEach((c,i)=>c.querySelector('.inspect-btn').addEventListener('click',()=>openCard(i)));
+document.querySelectorAll('.inspect-single').forEach(btn=>btn.addEventListener('click',()=>{
+  openViewer(btn.dataset.src, btn.dataset.title, btn.dataset.meta, -1);
+}));
+
+lbImg.addEventListener('click',()=>{zoom=zoom>1?1:2;applyTransform()});
+document.getElementById('lbZoomIn').onclick=()=>{zoom=Math.min(4,+(zoom+0.25).toFixed(2));applyTransform()};
+document.getElementById('lbZoomOut').onclick=()=>{zoom=Math.max(0.5,+(zoom-0.25).toFixed(2));applyTransform()};
+document.getElementById('lbReset').onclick=()=>{zoom=1;rot=0;applyTransform()};
+document.getElementById('lbRotate').onclick=()=>{rot=(rot+90)%360;applyTransform()};
 document.getElementById('lbClose').onclick=closeLb;
-document.getElementById('lbPrev').onclick=e=>{e.stopPropagation();step(-1)};
-document.getElementById('lbNext').onclick=e=>{e.stopPropagation();step(1)};
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+lbPrev.onclick=()=>step(-1);
+lbNext.onclick=()=>step(1);
+document.getElementById('lbStage').addEventListener('click',e=>{if(e.target.id==='lbStage')closeLb()});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
+});
 </script>
 </body>
 </html>
