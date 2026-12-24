@@ -33,7 +33,7 @@ body{
 }
 a{color:inherit;text-decoration:none}
 
-/* Strictly Centered Outer Container — Fixes Left-Side Cutoff */
+/* Strictly Centered Outer Container */
 .wrap{
   width:100%;
   max-width:1180px;
@@ -71,7 +71,7 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 6px 14px rgba(35,33,29,.14);
 }
 
-/* Hero Band (keeps padding safely inside) */
+/* Hero Band */
 .hero-band{
   width:100%;
   padding:56px 0 88px;
@@ -133,7 +133,7 @@ a{color:inherit;text-decoration:none}
 .btn.primary{background:var(--terracotta);border-color:var(--terracotta);color:var(--white)}
 .btn.primary:hover{background:#8d4537;border-color:#8d4537}
 
-/* Taped Hero Print — Clean Portrait with Gold Offset Frame */
+/* Taped Hero Print */
 .hero-img{
   position:relative;padding:10px;background:var(--white);
   border:1px solid var(--line);
@@ -168,7 +168,7 @@ a{color:inherit;text-decoration:none}
   transform:rotate(-4deg);box-shadow:0 8px 18px rgba(0,0,0,.08);
 }
 
-/* Section Divider (Dashed Map Trail) */
+/* Section Divider */
 .section{padding:88px 0;border-top:1px dashed #c8beab;position:relative}
 .section-head{display:flex;justify-content:space-between;gap:32px;align-items:end;margin-bottom:42px}
 .section-title-wrap{display:flex;align-items:center;gap:14px}
@@ -220,8 +220,6 @@ a{color:inherit;text-decoration:none}
   display:block;transition:transform .4s ease;
 }
 .card:hover img{transform:scale(1.03)}
-.card img.rot-90{transform:rotate(90deg) scale(1.34)}
-.card:hover img.rot-90{transform:rotate(90deg) scale(1.38)}
 
 .card figcaption{
   padding:14px 16px 16px;
@@ -465,7 +463,7 @@ a{color:inherit;text-decoration:none}
       <figure class="card landscape-card reveal"><div class="img-box"><img src="assets/106835.jpg" alt="Couple Embracing — Aashiqui"></div><figcaption><div><div class="title">Couple Embracing — Aashiqui</div><div class="meta">Figurative study</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
       <figure class="card landscape-card reveal"><div class="img-box"><img src="assets/106836.jpg" alt="Brooklyn Bridge — Day vs Night"></div><figcaption><div><div class="title">Brooklyn Bridge — Day vs Night</div><div class="meta">Landmark · Perspective</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
       <figure class="card landscape-card reveal"><div class="img-box"><img src="assets/106829.jpg" alt="Spatial Perspective Study"></div><figcaption><div><div class="title">Spatial Perspective Study</div><div class="meta">Perspective drawing</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
-      <figure class="card landscape-card reveal"><div class="img-box"><img class="rot-90" src="assets/106839.jpg" alt="Architectural Perspective — Colour Study"></div><figcaption><div><div class="title">Architectural Perspective — Colour Study</div><div class="meta">Colour · Geometry</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
+      <figure class="card landscape-card reveal"><div class="img-box"><img src="assets/106839.jpg" alt="Architectural Perspective — Colour Study"></div><figcaption><div><div class="title">Architectural Perspective — Colour Study</div><div class="meta">Colour · Geometry</div></div><button class="inspect-btn" type="button">Inspect</button></figcaption></figure>
     </div>
   </div>
 </section>
@@ -586,8 +584,8 @@ function applyTransform(){
   lbZoomVal.textContent=`${Math.round(zoom*100)}%`;
   lbImg.style.cursor=zoom>1?'zoom-out':'zoom-in';
 }
-function openViewer(src,title,meta,index,initRot=0){
-  idx=index; zoom=1; rot=initRot;
+function openViewer(src,title,meta,index){
+  idx=index; zoom=1; rot=0;
   lbImg.src=src; lbImg.alt=title;
   lbCap.textContent=title; lbMeta.textContent=meta||'';
   lbDownload.href=src;
@@ -600,8 +598,7 @@ function openViewer(src,title,meta,index,initRot=0){
 }
 function openCard(i){
   const c=cards[i], img=c.querySelector('img');
-  const initRot=img.classList.contains('rot-90')?90:0;
-  openViewer(img.src, c.querySelector('.title').textContent, c.querySelector('.meta').textContent, i, initRot);
+  openViewer(img.src, c.querySelector('.title').textContent, c.querySelector('.meta').textContent, i);
 }
 function closeLb(){
   lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
@@ -611,7 +608,7 @@ function step(d){if(idx<0)return;openCard((idx+d+cards.length)%cards.length)}
 
 cards.forEach((c,i)=>c.querySelector('.inspect-btn').addEventListener('click',()=>openCard(i)));
 document.querySelectorAll('.inspect-single').forEach(btn=>btn.addEventListener('click',()=>{
-  openViewer(btn.dataset.src, btn.dataset.title, btn.dataset.meta, -1, 0);
+  openViewer(btn.dataset.src, btn.dataset.title, btn.dataset.meta, -1);
 }));
 
 lbImg.addEventListener('click',()=>{zoom=zoom>1?1:2;applyTransform()});
