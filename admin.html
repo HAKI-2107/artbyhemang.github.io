@@ -10,7 +10,7 @@ body{margin:0;background:#f5f0e6;color:#23211d;font-family:Arial,Helvetica,sans-
 h1{font-family:Georgia,serif;font-weight:400;margin:0 0 8px}
 .sub{font-size:13px;color:#6d685e;margin:0 0 18px}
 label{display:block;font-size:12px;font-weight:600;margin-top:6px;color:#263f68}
-input,textarea{width:100%;padding:10px 12px;margin:6px 0 12px;border:1px solid #d5ccbc;border-radius:6px;font-size:14px;font-family:inherit}
+input,textarea,select{width:100%;padding:10px 12px;margin:6px 0 12px;border:1px solid #d5ccbc;border-radius:6px;font-size:14px;font-family:inherit;background:#fff;box-sizing:border-box}
 button{background:#a55445;color:#fff;border:none;padding:12px 18px;border-radius:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;width:100%;margin-top:6px}
 button:hover{background:#8d4537}
 #status{margin-top:12px;font-size:13px;color:#263f68}
@@ -23,7 +23,7 @@ button:hover{background:#8d4537}
   <h1>Studio Upload</h1>
   <p class="sub">Owner-only panel · Uses images from your GitHub <code>assets/</code> folder</p>
   <div id="gate">
-    <p>Sign in with the owner Google account to add new artwork to the Overview feed.</p>
+    <p>Sign in with the owner Google account to add new artwork to Works, Sketchbook, and Overview.</p>
     <button id="loginBtn" type="button">Sign in with Google</button>
   </div>
   <form id="uploadForm" style="display:none">
@@ -36,15 +36,25 @@ button:hover{background:#8d4537}
     <label for="note">Artist Note / Comment</label>
     <textarea id="note" rows="3" placeholder="Short story behind this piece..."></textarea>
 
+    <label for="orientation">Orientation (for Works Grid)</label>
+    <select id="orientation">
+      <option value="portrait">Portrait (3:4)</option>
+      <option value="landscape">Landscape (4:3)</option>
+    </select>
+
     <label for="imagePath">Image Path (or URL)</label>
     <input id="imagePath" required placeholder="assets/my-new-sketch.jpg">
-    <p class="hint">Put the image inside <code>artist_site/assets/</code>, push to GitHub, then paste the path here (e.g. <code>assets/106830.jpg</code>).</p>
+    <p class="hint">Put the image inside <code>assets/</code>, push to GitHub, then paste the path here (e.g. <code>assets/arch02.jpg</code>).</p>
     <img id="preview" alt="Preview">
 
-    <button type="submit">Publish to Overview</button>
+    <button type="submit">Publish to Portfolio</button>
   </form>
   <p id="status"></p>
-  <p style="font-size:12px;margin-top:14px"><a href="overview.html">← Go to Overview Feed</a></p>
+  <p style="font-size:12px;margin-top:14px">
+    <a href="index.html">← Portfolio</a> ·
+    <a href="sketchbook.html">Sketchbook</a> ·
+    <a href="overview.html">Overview Feed</a>
+  </p>
 </div>
 
 <script type="module">
@@ -105,12 +115,13 @@ form.onsubmit = async e => {
       title: document.getElementById('title').value.trim(),
       medium: document.getElementById('medium').value.trim(),
       note: document.getElementById('note').value.trim(),
+      orientation: document.getElementById('orientation').value,
       imageUrl,
       createdAt: serverTimestamp()
     });
     form.reset();
     preview.style.display = 'none';
-    status.textContent = 'Published! It is now live on overview.html.';
+    status.textContent = 'Published! It is now live on index.html, sketchbook.html, and overview.html.';
   } catch (err) {
     status.textContent = 'Error: ' + err.message;
   }

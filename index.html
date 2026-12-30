@@ -628,5 +628,56 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')step(1);
 });
 </script>
+
+<!-- Auto-load new artworks published via admin.html -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBnY8ujnM7H_p7tX_v_6ss9V04o7538pO8",
+  authDomain: "aethermind-i6qvr.firebaseapp.com",
+  projectId: "aethermind-i6qvr",
+  storageBucket: "aethermind-i6qvr.firebasestorage.app",
+  messagingSenderId: "557683193644",
+  appId: "1:557683193644:web:55b894347a062f52acde89",
+  measurementId: "G-720WZ7VSZM"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const pGrid = document.querySelector(".gallery-portrait");
+const lGrid = document.querySelector(".gallery-landscape");
+
+try {
+  const q = query(collection(db, "artworks"), orderBy("createdAt", "desc"));
+  const snap = await getDocs(q);
+  snap.forEach(doc => {
+    const a = doc.data();
+    const isLand = a.orientation === "landscape";
+    const target = isLand ? lGrid : pGrid;
+    const cls = isLand ? "landscape-card" : "portrait-card";
+    const fig = document.createElement("figure");
+    fig.className = `card ${cls} reveal show`;
+    fig.innerHTML = `
+      <div class="img-box"><img src="${a.imageUrl}" alt="${a.title}"></div>
+      <figcaption>
+        <div>
+          <div class="title">${a.title}</div>
+          <div class="meta">${a.medium || ""}</div>
+        </div>
+        <button class="inspect-btn" type="button">Inspect</button>
+      </figcaption>
+    `;
+    fig.querySelector(".inspect-btn").addEventListener("click", () => {
+      if (typeof openViewer === "function") openViewer(a.imageUrl, a.title, a.medium || "", -1);
+    });
+    target.prepend(fig);
+  });
+} catch (err) {
+  console.warn("Could not load Firestore artworks:", err);
+}
+</script>
 </body>
 </html>
